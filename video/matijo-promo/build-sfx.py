@@ -4,11 +4,11 @@ import sys, subprocess, pathlib
 S = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parents[2] / '.claude/skills/media-use/audio/assets/sfx')
 if not pathlib.Path(S).is_dir():  # fallback: synthesized effects (python3 synth-sfx.py sfx-synth)
     S = str(pathlib.Path(__file__).resolve().parent / 'sfx-synth')
-cues=[("pop",0.4,.5),("pop",1.9,.5),("pop",3.2,.5),("whoosh-short",4.0,.5),("whoosh-short",4.45,.7),("impact-bass-1",5.6,.6),
-("whoosh-short",6.6,.6),("typing",7.1,.35),("typing",7.7,.35),("pop",8.8,.45),("click-soft",9.4,.7),
-("whoosh-short",9.75,.6),("pop",10.25,.45),("pop",10.95,.45),("pop",11.65,.45),("notification",12.5,.45),("pop",13.15,.4),("pop",14.15,.4),("pop",15.0,.4),("pop",15.65,.4),("pop",16.2,.4),
-("whoosh-short",16.9,.6),("pop",17.4,.4),("pop",17.8,.4),("pop",18.2,.4),("click-soft",20.3,.8),("chime",22.3,.55),("pop",22.7,.3),
-("whoosh-short",23.2,.6),("impact-bass-1",23.4,.6),("sparkle",24.05,.5),("pop",26.4,.5)]
+cues=[("pop",0.3,.5),("pop",1.65,.5),("pop",3.1,.5),("whoosh-short",3.7,.45),("whoosh-short",4.3,.7),("impact-bass-1",5.35,.6),
+("whoosh-short",6.3,.7),("typing",7.1,.3),("typing",7.5,.3),("typing",7.9,.3),("pop",8.35,.4),("pop",8.5,.4),("pop",8.75,.45),("click-soft",9.0,.7),
+("whoosh-short",9.2,.7),("pop",9.95,.45),("pop",10.55,.45),("pop",11.15,.45),("pop",12.5,.4),("pop",13.15,.4),("pop",14.15,.4),("pop",15.0,.4),("pop",15.6,.4),("chime",15.95,.4),
+("whoosh-short",16.2,.7),("pop",16.85,.35),("pop",17.1,.35),("pop",17.35,.35),("click-soft",20.75,.9),("chime",22.0,.55),
+("whoosh-short",22.6,.7),("impact-bass-1",23.0,.6),("sparkle",23.9,.45),("pop",26.35,.5),("sparkle",27.1,.3)]
 args=["ffmpeg","-y","-hide_banner","-loglevel","error"]; fc=[]
 for i,(n,t,v) in enumerate(cues):
     args+=["-i",f"{S}/{n}.mp3"]; ms=int(t*1000)

@@ -17,10 +17,10 @@ mk("click-soft", "anoisesrc=d=0.06:c=white:a=0.7,aformat=channel_layouts=stereo,
 # notification: two rising tones
 mk("notification", "sine=f=1046:d=0.5,aformat=channel_layouts=stereo,afade=t=out:st=0.1:d=0.4[a];sine=f=1568:d=0.5,aformat=channel_layouts=stereo,adelay=120|120,afade=t=out:st=0.1:d=0.4[b];[a][b]amix=inputs=2:normalize=0,volume=0.6[o]")
 # chime: bell-like
-mk("chime", "sine=f=1318:d=0.9,aformat=channel_layouts=stereo,afade=t=out:st=0.05:d=0.85[a];sine=f=2637:d=0.9,aformat=channel_layouts=stereo,afade=t=out:st=0.02:d=0.5,volume=0.4[b];[a][b]amix=inputs=2:normalize=0,volume=0.6[o]")
+mk("chime", "sine=f=1760:d=0.9,aformat=channel_layouts=stereo,afade=t=out:st=0.05:d=0.85[a];sine=f=3520:d=0.9,aformat=channel_layouts=stereo,afade=t=out:st=0.02:d=0.5,volume=0.4[b];[a][b]amix=inputs=2:normalize=0,volume=0.6[o]")
 # sparkle: quick arpeggio of high tones
 parts=[]; 
-for i,f in enumerate([1568,1976,2349,2794,3136]):
+for i,f in enumerate([1175,1480,1760,2349,2960]):
     parts.append(f"sine=f={f}:d=0.35,aformat=channel_layouts=stereo,adelay={i*55}|{i*55},afade=t=out:st=0.05:d=0.3[p{i}]")
 mk("sparkle", ";".join(parts)+";"+"".join(f"[p{i}]" for i in range(5))+"amix=inputs=5:normalize=0,volume=0.5[o]")
 print("sfx synth ok")

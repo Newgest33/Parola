@@ -37,6 +37,14 @@ h1,h2,.display{font-family:"Bricolage",Inter,sans-serif;letter-spacing:-0.02em}
 @keyframes shackle{from{transform:translateY(-16px)}to{transform:translateY(0)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(83,194,135,.55)}100%{box-shadow:0 0 0 28px rgba(83,194,135,0)}}
 @keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes nudge{0%,100%{transform:none}45%{transform:scale(1.07)}}
+@keyframes breathe{from{transform:translate(-50%,-50%) scale(.85)}to{transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes sheen{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(520%) skewX(-18deg)}}
+
+/* ---------- global backdrop + scene transition (driven by seek()) ---------- */
+#bggrid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(7,40,99,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(7,40,99,.06) 1px,transparent 1px);background-size:80px 80px;will-change:transform}
+#wipe{position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--navy);z-index:40;transform:translateX(-2100px);
+  box-shadow:90px 0 0 0 var(--blue),114px 0 0 0 var(--green),-90px 0 0 0 var(--blue),-114px 0 0 0 var(--green)}
 
 /* ---------- shared UI bits (brand: square corners, hard shadow) ---------- */
 .card{background:#fff;border:2px solid var(--line);box-shadow:8px 8px 0 0 var(--navy)}
@@ -54,20 +62,20 @@ h1,h2,.display{font-family:"Bricolage",Inter,sans-serif;letter-spacing:-0.02em}
 
 /* ---------- subtitles ---------- */
 #sub{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;pointer-events:none;z-index:50}
-#sub span{display:none;background:rgba(7,40,99,.92);color:#fff;font-size:34px;font-weight:600;padding:16px 30px;line-height:1.3;max-width:1400px;text-align:center}
+#sub span{display:none;background:rgba(7,40,99,.94);color:#fff;font-size:36px;font-weight:600;box-shadow:6px 6px 0 0 var(--blue);padding:16px 30px;line-height:1.3;max-width:1400px;text-align:center}
 #sub span.on{display:block}
 #sub.dark span{background:rgba(255,255,255,.96);color:var(--navy)}
+#sub span b{font-weight:600;opacity:.42}
+#sub span b.said{opacity:1}
 
 /* ---------- scene 1 : hook ---------- */
-#s1 .bg{position:absolute;inset:0;background:var(--cream)}
-#s1 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(7,40,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(7,40,99,.07) 1px,transparent 1px);background-size:80px 80px}
 #s1 .lead{position:absolute;left:120px;top:140px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.2em;color:var(--blue);text-transform:uppercase}
 #s1 .cards{position:absolute;left:120px;top:250px;display:flex;gap:40px}
 #s1 .pcard{width:520px;height:460px;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
 #s1 .pcard .ic{width:120px;height:120px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center}
 #s1 .pcard h3{font-family:"Bricolage";font-size:52px;line-height:1.02;font-weight:700;letter-spacing:-.02em}
 #s1 .pcard small{font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#5b6a8c;margin-top:14px;display:block}
-#s1 .q{position:absolute;right:140px;top:170px;font-family:"Bricolage";font-weight:800;font-size:420px;line-height:1;color:var(--blue)}
+#s1 .q{position:absolute;right:150px;top:22px;font-family:"Bricolage";font-weight:800;font-size:230px;line-height:1;color:var(--blue);rotate:10deg}
 #s1 .navy{position:absolute;inset:0;background:var(--navy);color:#fff}
 #s1 .navy .l1{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:"Bricolage";font-weight:500;font-size:64px;color:#c9d6f5}
 #s1 .navy .logo{position:absolute;left:0;right:0;top:440px;display:flex;justify-content:center}
@@ -123,58 +131,60 @@ h1,h2,.display{font-family:"Bricolage",Inter,sans-serif;letter-spacing:-0.02em}
 #s5 .tag1{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:"Bricolage";font-weight:700;font-size:64px;letter-spacing:-.02em}
 #s5 .tag1 em{font-style:normal;color:var(--green)}
 #s5 .cta{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center}
-#s5 .cta .btn{font-size:40px;padding:28px 56px;border-color:#fff;box-shadow:8px 8px 0 0 #fff}
+#s5 .cta .btn{font-size:40px;padding:28px 56px;border-color:#fff;box-shadow:8px 8px 0 0 #fff;position:relative;overflow:hidden}
+#s5 .cta .btn i{position:absolute;top:0;bottom:0;left:0;width:22%;background:rgba(255,255,255,.35)}
 #s5 .foot{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:20px;letter-spacing:.24em;text-transform:uppercase;color:#9fb3e3}
 #s5 .foot b{color:#fff;font-weight:500}
 </style>
 </head>
 <body>
 <div id="stage">
+<div id="bggrid"></div>
+<div id="wipe"></div>
 
 <!-- ===================== SCENE 1 ===================== -->
 <section class="scene" id="s1">
-  <div class="bg"></div><div class="grid"></div>
   <div class="lead a" data-anim="fade .4s 0.1">Clients &amp; pros · Luxembourg</div>
   <div class="cards">
-    <div class="pcard card a" data-anim="pop .6s 0.35">
+    <div class="pcard card a" data-anim="pop .6s 0.3">
       <div class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h6a3 3 0 0 1 3 3v2"/><path d="M4 5v4"/><path d="M13 12h3"/><path d="M14.5 15.5v1"/><path d="M14.5 19.5c-1 0-1.6-.7-1.6-1.5 0-1 1.6-2.6 1.6-2.6s1.6 1.6 1.6 2.6c0 .8-.6 1.5-1.6 1.5z"/></svg></div>
       <div><h3>Un robinet<br>qui fuit</h3><small>Plomberie · Howald</small></div>
     </div>
-    <div class="pcard card a" data-anim="pop .6s 1.85">
+    <div class="pcard card a" data-anim="pop .6s 1.65">
       <div class="ic"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12"/><path d="M1 20h22"/><path d="M9 9l-2 2 2 2"/><path d="M15 9l2 2-2 2"/><path d="M12.5 8.5l-1 7"/></svg></div>
       <div><h3>Un ordinateur<br>en panne</h3><small>Informatique · Esch</small></div>
     </div>
-    <div class="pcard card a" data-anim="pop .6s 3.15">
+    <div class="pcard card a" data-anim="pop .6s 3.1">
       <div class="ic"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></div>
       <div><h3>Un cours<br>à rattraper</h3><small>Soutien scolaire · Kirchberg</small></div>
     </div>
   </div>
-  <div class="q a" data-anim="scaleIn .5s 4.0">?</div>
+  <div class="q a" data-anim="scaleIn .5s 3.75">?</div>
 
-  <div class="navy a" data-anim="wipeIn .7s 4.45" data-ease="cubic-bezier(.7,0,.2,1)">
-    <div class="l1 a" data-anim="rise .6s 4.6">Au Luxembourg, il y a</div>
-    <div class="logo a" data-anim="scaleIn .7s 5.6"><img src="assets/logo-white.svg" alt="Matijo"></div>
-    <div class="lux a" data-anim="fade .6s 6.0">Services à domicile · Paiement protégé</div>
+  <div class="navy a" data-anim="wipeIn .6s 4.35" data-ease="cubic-bezier(.7,0,.2,1)">
+    <div class="l1 a" data-anim="rise .5s 4.5">Au Luxembourg, il y a</div>
+    <div class="logo a" data-anim="scaleIn .6s 5.3"><img src="assets/logo-white.svg" alt="Matijo"></div>
+    <div class="lux a" data-anim="fade .5s 5.8">Services à domicile · Paiement protégé</div>
   </div>
 </section>
 
 <!-- ===================== SCENE 2 ===================== -->
 <section class="scene" id="s2">
   <div class="step">
-    <div class="num a" data-anim="fade .4s 0.1"><i></i>Étape 01</div>
-    <h2 class="a" data-anim="rise .6s 0.2">Décrivez<br>votre <em>besoin.</em></h2>
-    <p class="a" data-anim="rise .6s 0.5">Un formulaire simple, en quelques minutes. La publication est gratuite.</p>
+    <div class="num a" data-anim="fade .4s 0"><i></i>Étape 01</div>
+    <h2 class="a" data-anim="rise .6s 0.05">Décrivez<br>votre <em>besoin.</em></h2>
+    <p class="a" data-anim="rise .6s 0.25">Un formulaire simple, en quelques minutes. La publication est gratuite.</p>
   </div>
-  <div class="form card a" data-anim="slideL .6s 0.3">
+  <div class="form card a" data-anim="slideL .6s 0.1">
     <label>Votre demande</label>
     <div class="field"><span id="typed"></span><span class="caret"></span></div>
     <div class="row">
-      <div class="chip a" data-anim="pop .4s 2.2">Catégorie · <b>Plomberie</b></div>
-      <div class="chip a" data-anim="pop .4s 2.4">Commune · <b>Howald</b></div>
+      <div class="chip a" data-anim="pop .4s 1.75">Catégorie · <b>Plomberie</b></div>
+      <div class="chip a" data-anim="pop .4s 1.9">Commune · <b>Howald</b></div>
     </div>
     <div class="foot">
-      <div class="tag green a" data-anim="pop .4s 2.5">Publication gratuite</div>
-      <div class="btn a" data-anim="pop .5s 2.8">Publier une demande <span>→</span></div>
+      <div class="tag green a" data-anim="pop .4s 2.15">Publication gratuite</div>
+      <div class="btn a" data-anim="pop .5s 2.35">Publier une demande <span>→</span></div>
     </div>
   </div>
 </section>
@@ -182,67 +192,67 @@ h1,h2,.display{font-family:"Bricolage",Inter,sans-serif;letter-spacing:-0.02em}
 <!-- ===================== SCENE 3 ===================== -->
 <section class="scene" id="s3">
   <div class="step">
-    <div class="num a" data-anim="fade .4s 0.1"><i></i>Étape 02</div>
-    <h2 class="a" data-anim="rise .6s 0.2">De vrais devis,<br>de <em>vrais pros.</em></h2>
-    <p class="a" data-anim="rise .6s 0.5">Chaque profil est validé. Pour les métiers réglementés, l'autorisation d'établissement est vérifiée avant toute mise en relation.</p>
-    <div class="a" data-anim="pop .5s 6.45" style="margin-top:40px"><span class="tag blue">21 catégories · 8 métiers réglementés</span></div>
+    <div class="num a" data-anim="fade .4s 0"><i></i>Étape 02</div>
+    <h2 class="a" data-anim="rise .6s 0.05">De vrais devis,<br>de <em>vrais pros.</em></h2>
+    <p class="a" data-anim="rise .6s 0.25">Chaque profil est validé. Pour les métiers réglementés, l'autorisation d'établissement est vérifiée avant toute mise en relation.</p>
+    <div class="a" data-anim="pop .4s 6.4" style="margin-top:40px"><span class="tag blue">21 catégories · 8 métiers réglementés</span></div>
   </div>
   <div class="trades">
-    <div class="trade a" data-anim="pop .45s 2.75"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1z"/></svg>Plomberie<span class="ok">✓ Vérifié</span></div>
-    <div class="trade a" data-anim="pop .45s 3.4"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Électricité<span class="ok">✓ Vérifié</span></div>
-    <div class="trade a" data-anim="pop .45s 4.4"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg>Informatique<span class="ok">✓ Vérifié</span></div>
-    <div class="trade a" data-anim="pop .45s 5.25"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3l6 6"/><path d="M4 20l7-7"/><path d="M9 11l4 4"/><path d="M3 21l3-1 2-2-4-4-2 2z"/><path d="M19 3l2 2"/></svg>Ménage<span class="ok">✓ Vérifié</span></div>
-    <div class="trade a" data-anim="pop .45s 5.9"><svg class="icon" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>Soutien scolaire<span class="ok">✓ Vérifié</span></div>
+    <div class="trade a" data-anim="pop .45s 3.0"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1z"/></svg>Plomberie<span class="ok">✓ Vérifié</span></div>
+    <div class="trade a" data-anim="pop .45s 3.65"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Électricité<span class="ok">✓ Vérifié</span></div>
+    <div class="trade a" data-anim="pop .45s 4.65"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg>Informatique<span class="ok">✓ Vérifié</span></div>
+    <div class="trade a" data-anim="pop .45s 5.5"><svg class="icon" viewBox="0 0 24 24"><path d="M15 3l6 6"/><path d="M4 20l7-7"/><path d="M9 11l4 4"/><path d="M3 21l3-1 2-2-4-4-2 2z"/><path d="M19 3l2 2"/></svg>Ménage<span class="ok">✓ Vérifié</span></div>
+    <div class="trade a" data-anim="pop .45s 6.1"><svg class="icon" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>Soutien scolaire<span class="ok">✓ Vérifié</span></div>
   </div>
   <div class="quotes">
-    <div class="quote card a" data-anim="slideL .5s 0.5"><div class="who"><div class="av">JM</div><div><div class="name">J. Martins · Plombier</div><div class="meta">Devis n°1 · intervention demain</div></div></div><div class="amt">180 €</div></div>
-    <div class="quote card a" data-anim="slideL .5s 1.2"><div class="who"><div class="av">AS</div><div><div class="name">A. Schmit · Sanitaire</div><div class="meta">Devis n°2 · sous 48 h</div></div></div><div class="amt">210 €</div></div>
-    <div class="quote card best a" data-anim="slideL .5s 1.9"><div class="who"><div class="av">LW</div><div><div class="name">L. Weber · Plomberie &amp; Chauffage</div><div class="meta">Devis n°3 · pièces incluses</div></div></div><div class="amt">165 €</div></div>
+    <div class="quote card a" data-anim="slideL .5s 0.45"><div class="who"><div class="av">JM</div><div><div class="name">J. Martins · Plombier</div><div class="meta">Devis n°1 · intervention demain</div></div></div><div class="amt">180 €</div></div>
+    <div class="quote card a" data-anim="slideL .5s 1.05"><div class="who"><div class="av">AS</div><div><div class="name">A. Schmit · Sanitaire</div><div class="meta">Devis n°2 · sous 48 h</div></div></div><div class="amt">210 €</div></div>
+    <div class="quote card best a" data-anim="slideL .5s 1.65"><div class="who"><div class="av">LW</div><div><div class="name">L. Weber · Plomberie &amp; Chauffage</div><div class="meta">Devis n°3 · pièces incluses</div></div></div><div class="amt">165 €</div></div>
   </div>
 </section>
 
 <!-- ===================== SCENE 4 ===================== -->
 <section class="scene" id="s4">
   <div class="step">
-    <div class="num a" data-anim="fade .4s 0.1"><i></i>Étape 03</div>
-    <h2 class="a" data-anim="rise .6s 0.2">Votre argent,<br><em>protégé.</em></h2>
-    <p class="a" data-anim="rise .6s 0.5">Le montant est bloqué sous séquestre. Il n'est versé au pro qu'une fois le travail validé.</p>
+    <div class="num a" data-anim="fade .4s 0"><i></i>Étape 03</div>
+    <h2 class="a" data-anim="rise .6s 0.05">Votre argent,<br><em>protégé.</em></h2>
+    <p class="a" data-anim="rise .6s 0.25">Le montant est bloqué sous séquestre. Il n'est versé au pro qu'une fois le travail validé.</p>
   </div>
   <div class="flow">
-    <div class="node card n1 a" data-anim="pop .5s 0.5"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div class="lbl">Client</div></div>
-    <div class="rail r1 a" data-anim="grow .5s 1.0" data-ease="linear"></div>
-    <div class="node card n2 a" data-anim="pop .5s 0.9">
-      <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path class="shackle a" data-anim="shackle .4s 3.4" d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v3"/></svg>
+    <div class="node card n1 a" data-anim="pop .5s 0.35"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div class="lbl">Client</div></div>
+    <div class="rail r1 a" data-anim="grow .5s 1.2" data-ease="linear"></div>
+    <div class="node card n2 a" data-anim="pop .5s 0.6">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path class="shackle a" data-anim="shackle .4s 3.95" d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v3"/></svg>
       <div class="lbl">Séquestre</div>
     </div>
-    <div class="rail r2 a" data-anim="grow .5s 5.0" data-ease="linear"></div>
-    <div class="node card n3 a" data-anim="pop .5s 1.3"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1z"/></svg><div class="lbl">Pro</div></div>
-    <div class="coin a" data-anim="coinA 1.5s 1.6, coinB 1.0s 5.1">€</div>
+    <div class="rail r2 a" data-anim="grow .4s 5.2" data-ease="linear"></div>
+    <div class="node card n3 a" data-anim="pop .5s 0.85"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1z"/></svg><div class="lbl">Pro</div></div>
+    <div class="coin a" data-anim="coinA 1.5s 1.75, coinB .8s 5.3">€</div>
     <div class="state">
-      <span class="a" data-anim="pop .4s 3.6, coinHide .3s 4.8">€ bloqué avant l'intervention</span>
+      <span class="a" data-anim="pop .4s 4.15, coinHide .3s 5.2">€ bloqué avant l'intervention</span>
     </div>
     <div class="state">
-      <span class="ok a" data-anim="pop .4s 5.4">✓ Travail validé · le pro est payé</span>
+      <span class="ok a" data-anim="pop .4s 5.5">✓ Travail validé · le pro est payé</span>
     </div>
-    <div class="note a" data-anim="fade .4s 5.8">Libération automatique après 7 jours · Paiement sécurisé via Stripe</div>
+    <div class="note a" data-anim="fade .4s 5.75">Libération automatique après 7 jours · Paiement sécurisé via Stripe</div>
   </div>
 </section>
 
 <!-- ===================== SCENE 5 ===================== -->
 <section class="scene" id="s5">
-  <div class="glow"></div>
-  <div class="logo a" data-anim="scaleIn .7s 0.2"><img src="assets/logo-white.svg" alt="Matijo"></div>
-  <div class="tag1 a" data-anim="rise .6s 0.85">Des pros <em>vérifiés.</em> Un paiement <em>protégé.</em></div>
-  <div class="cta a" data-anim="pop .6s 3.2"><div class="btn">matijo.com <span>→</span></div></div>
-  <div class="foot a" data-anim="fade .6s 4.2">Luxembourg · <b>21 catégories</b> · <b>8 métiers réglementés</b> · Publication gratuite</div>
+  <div class="glow a" data-anim="breathe 7.1s 0" data-ease="linear"></div>
+  <div class="logo a" data-anim="scaleIn .6s 0.1"><img src="assets/logo-white.svg" alt="Matijo"></div>
+  <div class="tag1 a" data-anim="rise .6s 1.0">Des pros <em>vérifiés.</em> Un paiement <em>protégé.</em></div>
+  <div class="cta a" data-anim="pop .6s 3.45"><div class="btn a" data-anim="nudge .7s 4.9, nudge .7s 5.9" data-ease="ease-in-out">matijo.com <span>→</span><i class="a" data-anim="sheen .9s 4.2" data-ease="ease-in-out"></i></div></div>
+  <div class="foot a" data-anim="fade .6s 4.3">Luxembourg · <b>21 catégories</b> · <b>8 métiers réglementés</b> · Publication gratuite</div>
 </section>
 
 <!-- ===================== SUBTITLES ===================== -->
 <div id="sub">
-  <span>Un robinet qui fuit, un ordinateur en panne, un cours à rattraper ?</span>
+  <span>Un robinet qui fuit, un ordinateur en panne, un cours à rattraper&nbsp;?</span>
   <span data-dark="1">Au Luxembourg, il y a Matijo.</span>
   <span>Décrivez votre besoin en quelques mots. C'est gratuit.</span>
-  <span>Recevez de vrais devis de professionnels vérifiés :</span>
+  <span>Recevez de vrais devis de professionnels vérifiés&nbsp;:</span>
   <span>plomberie, électricité, informatique, ménage, soutien scolaire.</span>
   <span>Comparez, choisissez, et payez en toute sécurité.</span>
   <span>L'argent reste bloqué tant que vous n'avez pas validé le travail.</span>
@@ -254,22 +264,32 @@ h1,h2,.display{font-family:"Bricolage",Inter,sans-serif;letter-spacing:-0.02em}
 <script>
 // Deterministic seek: every CSS animation is paused; we set its currentTime.
 const TYPED = "Fuite sous l'évier de la cuisine, à réparer cette semaine.";
-let TL = null, TYPE_START = 6.7, TYPE_END = 8.1;
+let TL = null, TYPE_START = 6.7, TYPE_END = 8.1, CUTS = [], WIPE = [0.3, 0.4];
 function applyTimeline(tl){
   TL = tl;
   for (const [id,[start,end]] of Object.entries(tl.scenes)) {
     const sc = document.getElementById(id);
     sc.dataset.start = start; sc.dataset.end = end;
     for (const el of sc.querySelectorAll('[data-anim]')) {
-      el.style.animation = el.dataset.anim.split(',').map(a => {
+      // First animation fills both ways; chained ones fill forwards only, otherwise their
+      // "from" state would override the earlier animation during their delay.
+      el.style.animation = el.dataset.anim.split(',').map((a,i) => {
         const [n,d,r] = a.trim().split(/\s+/);
-        return `${n} ${d} ${(start + +r).toFixed(3)}s`;
+        return `${n} ${d} ${(start + +r).toFixed(3)}s ${i ? 'forwards' : 'both'}`;
       }).join(', ');
       if (el.dataset.ease) el.style.animationTimingFunction = el.dataset.ease;
     }
   }
   const subs = document.querySelectorAll('#sub span');
-  tl.subs.forEach(([a,b],i) => { subs[i].dataset.start = a; subs[i].dataset.end = b; });
+  tl.subs.forEach(([a,b],i) => {
+    subs[i].dataset.start = a; subs[i].dataset.end = b;
+    // karaoke: one <b> per word, lit when the narrator reaches it (tl.words = audio seconds)
+    const ws = (tl.words && tl.words[i]) || [];
+    const toks = subs[i].textContent.trim().split(' ');
+    subs[i].innerHTML = toks.map((w,k) => `<b data-t="${ws[k] !== undefined ? (ws[k] + tl.voice_offset - 0.06).toFixed(3) : a}">${w}</b>`).join(' ');
+  });
+  CUTS = Object.values(tl.scenes).map(([st]) => st).filter(st => st > 0);
+  WIPE = tl.wipe || [0.3, 0.4];
   TYPE_START = tl.scenes.s2[0] + tl.typing[0]; TYPE_END = tl.scenes.s2[0] + tl.typing[1];
 }
 function seek(t){
@@ -280,9 +300,7 @@ function seek(t){
   for (const a of document.getAnimations()) {
     a.pause();
     const tm = a.effect.getTiming();
-    const patch = { fill: 'both' };
-    if (tm.easing === 'ease') patch.easing = 'cubic-bezier(.2,.8,.2,1)';
-    a.effect.updateTiming(patch);
+    if (tm.easing === 'ease') a.effect.updateTiming({ easing: 'cubic-bezier(.2,.8,.2,1)' });
     a.currentTime = t*1000;
   }
   const sub = document.getElementById('sub');
@@ -291,7 +309,18 @@ function seek(t){
     const on = t >= +sp.dataset.start && t < +sp.dataset.end;
     sp.classList.toggle('on', on);
     if (on && sp.dataset.dark) dark = true;
+    if (on) for (const b of sp.children) b.classList.toggle('said', t >= +b.dataset.t);
   }
+  // scene transition: a navy panel sweeps left→right, fully covering the frame at each cut
+  const W = 1920 + 120; let x = -W;
+  for (const c of CUTS) {
+    if (t >= c - WIPE[0] && t < c) { const p = (t - (c - WIPE[0])) / WIPE[0]; x = -W + W * p * p; }
+    else if (t >= c && t < c + WIPE[1]) { const p = (t - c) / WIPE[1]; x = W * (1 - (1 - p) * (1 - p)); }
+  }
+  document.getElementById('wipe').style.transform = `translateX(${x.toFixed(1)}px)`;
+  // backdrop grid drifts one cell every 8 s (seamless)
+  const g = (t / 8 % 1) * 80;
+  document.getElementById('bggrid').style.transform = `translate(${(-g).toFixed(2)}px,${(-g).toFixed(2)}px)`;
   sub.classList.toggle('dark', dark);
   const p = Math.min(1, Math.max(0, (t - TYPE_START) / (TYPE_END - TYPE_START)));
   document.getElementById('typed').textContent = TYPED.slice(0, Math.round(p * TYPED.length));
