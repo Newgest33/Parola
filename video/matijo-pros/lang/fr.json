@@ -1,0 +1,193 @@
+{
+ "code": "fr",
+ "money": {
+  "prefix": "",
+  "suffix": " €",
+  "thousands": " "
+ },
+ "voice": {
+  "file": "assets/voice-fr.mp3",
+  "name": "Nico",
+  "voice_id": "MAZdzkb78f8SA7DNBT41",
+  "generation": "jTFabqVojI7GPPLabqud",
+  "other_take": "Xu8ZUCWnIqDtHnlkkEJM"
+ },
+ "phrases": [
+  "Chercher des clients.",
+  "Courir après les paiements.",
+  "Et si vous faisiez simplement votre métier ?",
+  "Sur Matijo, les demandes de particuliers viennent à vous.",
+  "Vous envoyez votre devis, à vos tarifs.",
+  "Le paiement est bloqué avant que vous ne commenciez.",
+  "Travail validé : vous êtes payé.",
+  "Pas de frais d'inscription.",
+  "Neuf pour cent de commission, seulement quand vous êtes payé.",
+  "Matijo.",
+  "Développez votre activité.",
+  "Créez votre profil sur matijo point com."
+ ],
+ "marks": {
+  "p3b": [
+   3,
+   5
+  ],
+  "p4b": [
+   4,
+   6
+  ],
+  "p5b": [
+   5,
+   4
+  ],
+  "p6b": [
+   6,
+   3
+  ],
+  "p7b": [
+   7,
+   2
+  ],
+  "p9b": [
+   9,
+   5
+  ],
+  "p12b": [
+   12,
+   4
+  ],
+  "p4a": [
+   4,
+   3
+  ]
+ },
+ "subs": [
+  {
+   "phrases": [
+    1
+   ],
+   "text": "Chercher des clients."
+  },
+  {
+   "phrases": [
+    2
+   ],
+   "text": "Courir après les paiements."
+  },
+  {
+   "phrases": [
+    3
+   ],
+   "text": "Et si vous faisiez simplement votre métier&nbsp;?"
+  },
+  {
+   "phrases": [
+    4
+   ],
+   "text": "Sur Matijo, les demandes de particuliers viennent à vous."
+  },
+  {
+   "phrases": [
+    5
+   ],
+   "text": "Vous envoyez votre devis, à vos tarifs."
+  },
+  {
+   "phrases": [
+    6
+   ],
+   "text": "Le paiement est bloqué avant que vous ne commenciez."
+  },
+  {
+   "phrases": [
+    7
+   ],
+   "text": "Travail validé&nbsp;: vous êtes payé."
+  },
+  {
+   "phrases": [
+    8
+   ],
+   "text": "Pas de frais d'inscription."
+  },
+  {
+   "phrases": [
+    9
+   ],
+   "text": "9&nbsp;% de commission, seulement quand vous êtes payé.",
+   "map": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "phrases": [
+    10,
+    11
+   ],
+   "text": "Matijo. Développez votre activité."
+  },
+  {
+   "phrases": [
+    12
+   ],
+   "text": "Créez votre profil sur matijo.com",
+   "map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "strings": {
+  "kicker": "Pour les prestataires",
+  "s1a": "Chercher des clients.",
+  "s1b": "Courir après les paiements.",
+  "s1q1": "Et si vous faisiez simplement",
+  "s1q2": "<em>votre métier</em>&nbsp;?",
+  "s2h": "Les demandes<br>viennent <em>à vous.</em>",
+  "s2stamp": "Sans prospection.",
+  "n_new": "Nouvelle demande",
+  "n_now": "à l'instant",
+  "n_title": "Salon et couloir à repeindre",
+  "n_c1": "Peinture",
+  "n_c2": "Howald",
+  "n_tag": "Besoin déjà décrit par le client",
+  "n_btn": "Envoyer un devis →",
+  "s2tag": "Selon votre métier et votre zone",
+  "s3h": "Votre devis,<br><em>vos tarifs.</em>",
+  "s3p": "Vos disponibilités, vos prestations&nbsp;: c'est vous qui décidez.",
+  "q_head": "Votre devis",
+  "q1": "Main-d'œuvre · 2 jours",
+  "q2": "Peinture et fournitures",
+  "q_total": "Total",
+  "q_btn": "Envoyer le devis →",
+  "q_sent": "Devis envoyé ✓",
+  "s4h": "Paiement<br><em>bloqué.</em>",
+  "s4p": "Avant même que vous ne commenciez.",
+  "s4paid": "Travail validé&nbsp;:<br>vous êtes payé.",
+  "v_head": "Devis accepté par le client",
+  "v_locked": "Bloqué",
+  "v_paid": "Versé sur votre compte",
+  "st1": "Devis accepté",
+  "st2": "Travail",
+  "st3": "Validation",
+  "s4note": "Ou automatiquement 7 jours après la fin déclarée, sauf litige · Paiement Stripe",
+  "s5zero": "0 €",
+  "s5a": "de frais<br>d'inscription",
+  "s5nine": "9 %",
+  "s5b": "de commission,<br>seulement quand<br>vous êtes payé",
+  "s5exk": "Exemple",
+  "s5ex": "Devis accepté de 1 000 € → <b>910 € pour vous</b>",
+  "s6h": "Développez<br>votre <em>activité.</em>",
+  "s6cta": "Créer mon profil",
+  "s6foot": "Les premiers inscrits dans chaque métier reçoivent les premières demandes."
+ }
+}

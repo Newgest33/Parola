@@ -1,0 +1,356 @@
+{
+ "lang": "fr",
+ "duration": 27.8,
+ "voice_offset": 1.0,
+ "lead": 0.1,
+ "voice_seconds": 25.55,
+ "anchors": {
+  "p1": 0.0,
+  "p1e": 0.929,
+  "p2": 1.398,
+  "p2e": 2.54,
+  "p3": 3.215,
+  "p3e": 5.345,
+  "p4": 5.884,
+  "p4e": 8.58,
+  "p5": 9.014,
+  "p5e": 11.52,
+  "p6": 11.493,
+  "p6e": 13.688,
+  "p7": 14.126,
+  "p7e": 15.86,
+  "p8": 16.322,
+  "p8e": 17.237,
+  "p9": 17.556,
+  "p9e": 20.143,
+  "p10": 20.622,
+  "p10e": 21.165,
+  "p11": 21.448,
+  "p11e": 22.822,
+  "p12": 23.169,
+  "p12e": 25.321,
+  "p3b": 4.68,
+  "p4b": 8.0,
+  "p5b": 10.44,
+  "p6b": 12.08,
+  "p7b": 15.307,
+  "p9b": 19.04,
+  "p12b": 24.48,
+  "p4a": 7.0
+ },
+ "scenes": {
+  "s1": [
+   0.0,
+   6.7
+  ],
+  "s2": [
+   6.7,
+   9.8
+  ],
+  "s3": [
+   9.8,
+   12.4
+  ],
+  "s4": [
+   12.4,
+   17.1
+  ],
+  "s5": [
+   17.1,
+   21.4
+  ],
+  "s6": [
+   21.4,
+   27.8
+  ]
+ },
+ "wipe": [
+  0.3,
+  0.4
+ ],
+ "cuts": [
+  {
+   "color": "blue",
+   "stripes": [
+    "green",
+    "cream"
+   ],
+   "dir": 1,
+   "t": 6.7
+  },
+  {
+   "color": "blue",
+   "stripes": [
+    "navy",
+    "green"
+   ],
+   "dir": 1,
+   "t": 9.8
+  },
+  {
+   "color": "navy",
+   "stripes": [
+    "green",
+    "cream"
+   ],
+   "dir": -1,
+   "t": 12.4
+  },
+  {
+   "color": "green",
+   "stripes": [
+    "blue",
+    "navy"
+   ],
+   "dir": 1,
+   "t": 17.1
+  },
+  {
+   "color": "navy",
+   "stripes": [
+    "blue",
+    "green"
+   ],
+   "dir": -1,
+   "t": 21.4
+  }
+ ],
+ "music": {
+  "trim": 1.85,
+  "tempo": 1.0,
+  "intro_until": 6.65,
+  "final_chord_at": 23.85,
+  "ends_at": 27.15
+ },
+ "subs": [
+  {
+   "start": 0.88,
+   "end": 2.24,
+   "dark": true,
+   "tokens": [
+    "Chercher",
+    "des",
+    "clients."
+   ],
+   "times": [
+    0.0,
+    0.48,
+    0.76
+   ]
+  },
+  {
+   "start": 2.28,
+   "end": 4.05,
+   "dark": true,
+   "tokens": [
+    "Courir",
+    "après",
+    "les",
+    "paiements."
+   ],
+   "times": [
+    1.398,
+    1.84,
+    2.12,
+    2.24
+   ]
+  },
+  {
+   "start": 4.09,
+   "end": 6.72,
+   "dark": true,
+   "tokens": [
+    "Et",
+    "si",
+    "vous",
+    "faisiez",
+    "simplement",
+    "votre",
+    "métier&nbsp;?"
+   ],
+   "times": [
+    3.215,
+    3.36,
+    3.52,
+    3.733,
+    4.16,
+    4.68,
+    4.96
+   ]
+  },
+  {
+   "start": 6.76,
+   "end": 9.85,
+   "dark": false,
+   "tokens": [
+    "Sur",
+    "Matijo,",
+    "les",
+    "demandes",
+    "de",
+    "particuliers",
+    "viennent",
+    "à",
+    "vous."
+   ],
+   "times": [
+    5.884,
+    6.12,
+    6.8,
+    7.0,
+    7.24,
+    7.4,
+    8.0,
+    8.32,
+    8.48
+   ]
+  },
+  {
+   "start": 9.89,
+   "end": 12.33,
+   "dark": true,
+   "tokens": [
+    "Vous",
+    "envoyez",
+    "votre",
+    "devis,",
+    "à",
+    "vos",
+    "tarifs."
+   ],
+   "times": [
+    9.014,
+    9.2,
+    9.56,
+    9.92,
+    10.44,
+    10.56,
+    10.8
+   ]
+  },
+  {
+   "start": 12.37,
+   "end": 14.97,
+   "dark": true,
+   "tokens": [
+    "Le",
+    "paiement",
+    "est",
+    "bloqué",
+    "avant",
+    "que",
+    "vous",
+    "ne",
+    "commenciez."
+   ],
+   "times": [
+    11.493,
+    11.68,
+    11.96,
+    12.08,
+    12.6,
+    12.88,
+    13.04,
+    13.12,
+    13.28
+   ]
+  },
+  {
+   "start": 15.01,
+   "end": 17.16,
+   "dark": true,
+   "tokens": [
+    "Travail",
+    "validé&nbsp;:",
+    "vous",
+    "êtes",
+    "payé."
+   ],
+   "times": [
+    14.126,
+    14.56,
+    15.307,
+    15.44,
+    15.6
+   ]
+  },
+  {
+   "start": 17.2,
+   "end": 18.4,
+   "dark": false,
+   "tokens": [
+    "Pas",
+    "de",
+    "frais",
+    "d'inscription."
+   ],
+   "times": [
+    16.322,
+    16.44,
+    16.533,
+    16.667
+   ]
+  },
+  {
+   "start": 18.44,
+   "end": 21.46,
+   "dark": false,
+   "tokens": [
+    "9&nbsp;%",
+    "de",
+    "commission,",
+    "seulement",
+    "quand",
+    "vous",
+    "êtes",
+    "payé."
+   ],
+   "times": [
+    17.556,
+    18.16,
+    18.48,
+    19.04,
+    19.44,
+    19.6,
+    19.76,
+    19.92
+   ]
+  },
+  {
+   "start": 21.5,
+   "end": 24.01,
+   "dark": true,
+   "tokens": [
+    "Matijo.",
+    "Développez",
+    "votre",
+    "activité."
+   ],
+   "times": [
+    20.622,
+    21.448,
+    22.04,
+    22.52
+   ]
+  },
+  {
+   "start": 24.05,
+   "end": 27.32,
+   "dark": true,
+   "tokens": [
+    "Créez",
+    "votre",
+    "profil",
+    "sur",
+    "matijo.com"
+   ],
+   "times": [
+    23.169,
+    23.44,
+    23.92,
+    24.28,
+    24.48
+   ]
+  }
+ ]
+}

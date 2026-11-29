@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Matijo — pub prestataires</title>
+<style>
+@font-face{font-family:"Bricolage";src:url("assets/bricolage-500.ttf");font-weight:500}
+@font-face{font-family:"Bricolage";src:url("assets/bricolage-700.ttf");font-weight:700}
+@font-face{font-family:"Bricolage";src:url("assets/bricolage-800.ttf");font-weight:800}
+:root{
+  --cream:#F5F3EE; --navy:#072863; --blue:#0066FE; --green:#53C287; --ink:#072863;
+  --blue-soft:#DCE8FF; --mute:#5b6a8c; --sky:#9fb3e3; --lblue:#5b9bff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
+body{font-family:Inter,sans-serif;color:var(--ink);position:relative}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.scene.on{visibility:visible}
+.bricolage{font-family:"Bricolage",Inter,sans-serif;letter-spacing:-0.02em}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+.navy{background:var(--navy);color:#fff}
+.cream{background:var(--cream);color:var(--navy)}
+.blue{background:var(--blue);color:#fff}
+.grid{position:absolute;inset:-80px;background-size:80px 80px;will-change:transform}
+.navy .grid,.blue .grid{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.cream .grid{background-image:linear-gradient(rgba(7,40,99,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(7,40,99,.06) 1px,transparent 1px)}
+[data-fit]{white-space:nowrap}
+
+/* ---------- animation helpers (all paused, seeked by JS) ---------- */
+.a{animation-fill-mode:both;animation-play-state:paused;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideL{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-180px) rotate(-5deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-5deg) scale(2.4)}60%{opacity:1;transform:rotate(-5deg) scale(.94)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+@keyframes stampR{from{opacity:0;transform:rotate(7deg) scale(2.4)}60%{opacity:1;transform:rotate(7deg) scale(.94)}to{opacity:1;transform:rotate(7deg) scale(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes nudge{0%,100%{transform:none}45%{transform:scale(1.07)}}
+@keyframes ripple{from{opacity:0;transform:scale(.2)}12%{opacity:.75}to{opacity:0;transform:scale(2.6)}}
+@keyframes press{0%,100%{transform:none}50%{transform:translate(4px,4px)}}
+@keyframes dim{from{opacity:1}to{opacity:.34}}
+@keyframes hide{from{opacity:1}to{opacity:0}}
+@keyframes ring{from{opacity:.55;transform:scale(.25)}to{opacity:0;transform:scale(1)}}
+@keyframes shackle{from{transform:translateY(0)}to{transform:translateY(-4px) rotate(-18deg)}}
+@keyframes breathe{from{transform:translate(-50%,-50%) scale(.85)}to{transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes sheen{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(520%) skewX(-18deg)}}
+@keyframes bell{0%,100%{transform:none}20%{transform:rotate(-16deg)}50%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}}
+
+/* ---------- shared UI bits (brand: square corners, hard shadow) ---------- */
+.card{background:#fff;color:var(--navy);border:3px solid var(--navy);box-shadow:10px 10px 0 0 var(--navy)}
+.icon{stroke:var(--navy);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--navy);padding:10px 16px;font-size:24px;font-weight:600;background:#fff;color:var(--navy)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:15px;letter-spacing:.12em;text-transform:uppercase;background:var(--green);color:#fff;padding:7px 11px}
+.pbtn{position:relative;overflow:hidden;background:var(--blue);color:#fff;border:3px solid var(--navy);box-shadow:6px 6px 0 0 var(--navy);font-weight:700;font-size:28px;padding:18px 22px;text-align:center}
+.pbtn i{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:#fff;opacity:0}
+
+/* ---------- subtitles (karaoke) ---------- */
+#sub{position:absolute;left:0;right:0;bottom:52px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+#sub span{display:none;background:rgba(7,40,99,.95);color:#fff;font-size:36px;font-weight:600;padding:16px 30px;line-height:1.3;max-width:1560px;text-align:center;box-shadow:6px 6px 0 0 var(--blue)}
+#sub span.on{display:block}
+#sub.dark span{background:#fff;color:var(--navy);box-shadow:6px 6px 0 0 var(--green)}
+#sub span b{font-weight:600;opacity:.4}
+#sub span b.said{opacity:1}
+
+/* ---------- transition panel (driven by seek()) ---------- */
+#wipe{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:40;transform:translateX(-4200px)}
+
+/* ---------- scene 1 : the daily grind ---------- */
+#s1 .kicker{position:absolute;left:140px;top:118px;font-size:22px;color:var(--green)}
+#s1 .line{position:absolute;left:140px;font-weight:800;font-size:124px;line-height:1}
+#s1 .la{top:186px}#s1 .lb{top:346px}
+#s1 .line .txt{display:inline-block;position:relative}
+#s1 .line .txt i{position:absolute;left:-14px;right:-14px;top:56%;height:13px;background:var(--lblue);transform-origin:left}
+#s1 .q1{position:absolute;left:140px;top:566px;font-weight:700;font-size:82px;line-height:1;color:#fff}
+#s1 .q2{position:absolute;left:140px;top:664px;font-weight:800;font-size:112px;line-height:1;color:#fff}
+#s1 .q2 em{font-style:normal;color:var(--green)}
+
+/* ---------- scene 2 : requests come to you ---------- */
+#s2 .logo{position:absolute;left:140px;top:116px}
+#s2 .logo img{width:330px;display:block}
+#s2 h2{position:absolute;left:140px;top:268px;font-weight:800;font-size:140px;line-height:.96}
+#s2 h2 em{font-style:normal;color:var(--blue)}
+#s2 .stamp{position:absolute;left:150px;top:640px;background:var(--green);color:#fff;border:4px solid var(--navy);box-shadow:10px 10px 0 0 var(--navy);font-family:"Bricolage";font-weight:800;font-size:84px;line-height:1;padding:14px 38px 20px;letter-spacing:-.02em}
+#s2 .zone{position:absolute;left:1070px;top:96px;width:720px;height:800px}
+#s2 .ring{position:absolute;left:50%;top:44%;width:860px;height:860px;margin:-430px 0 0 -430px;border:5px solid var(--blue);border-radius:50%;opacity:0}
+#s2 .notif{position:absolute;left:30px;top:150px;width:660px;padding:34px 36px 36px}
+#s2 .nh{display:flex;align-items:center;gap:16px;font-size:17px;color:var(--mute)}
+#s2 .nh .bell{width:54px;height:54px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+#s2 .nh .bell svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#s2 .nh b{color:var(--blue);font-weight:500}
+#s2 .nh span:last-child{margin-left:auto}
+#s2 .nt{font-family:"Bricolage";font-weight:800;font-size:50px;line-height:1.04;letter-spacing:-.02em;margin:26px 0 22px}
+#s2 .chips{display:flex;gap:12px;margin-bottom:22px}
+#s2 .chips .chip b{color:var(--blue)}
+#s2 .notif .pbtn{margin-top:26px}
+#s2 .ztag{position:absolute;left:0;right:0;top:716px;text-align:center;font-size:19px;color:var(--mute)}
+
+/* ---------- scene 3 : your quote, your rates ---------- */
+#s3 h2{position:absolute;left:140px;top:166px;font-weight:800;font-size:150px;line-height:.96}
+#s3 h2 em{font-style:normal;color:var(--navy)}
+#s3 .p{position:absolute;left:140px;top:560px;width:800px;font-size:42px;line-height:1.3;font-weight:500;color:#e6efff}
+#s3 .quote{position:absolute;left:1070px;top:120px;width:700px;padding:36px 38px 38px;transform:rotate(-1.5deg)}
+#s3 .qh{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:var(--mute);padding-bottom:20px;border-bottom:3px solid var(--navy)}
+#s3 .qh b{font-family:"Bricolage";font-weight:800;font-size:40px;letter-spacing:-.02em;color:var(--navy);text-transform:none}
+#s3 .row{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:500;padding:24px 0;border-bottom:2px solid #d9dfec}
+#s3 .row b{font-weight:700;white-space:nowrap}
+#s3 .tot{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0 30px;font-size:32px;font-weight:700}
+#s3 .tot b{font-family:"Bricolage";font-weight:800;font-size:96px;line-height:1;color:var(--blue);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#s3 .sent{position:absolute;right:-34px;top:-40px;background:var(--green);color:#fff;border:4px solid var(--navy);box-shadow:8px 8px 0 0 var(--navy);font-family:"Bricolage";font-weight:800;font-size:40px;padding:12px 24px 16px;letter-spacing:-.02em}
+
+/* ---------- scene 4 : payment held, then paid ---------- */
+#s4 h2{position:absolute;left:140px;top:140px;font-weight:800;font-size:150px;line-height:.96}
+#s4 h2 em{font-style:normal;color:var(--lblue)}
+#s4 .p{position:absolute;left:140px;top:462px;font-size:44px;line-height:1.3;color:#c9d6f5;font-weight:500}
+#s4 .paid{position:absolute;left:140px;top:580px;font-weight:800;font-size:86px;line-height:1.02;color:var(--green)}
+#s4 .vault{position:absolute;left:1070px;top:130px;width:710px;padding:36px 40px 40px;box-shadow:12px 12px 0 0 var(--blue)}
+#s4 .vh{display:flex;align-items:center;gap:14px;font-size:17px;color:var(--mute)}
+#s4 .vh .dot{width:14px;height:14px;background:var(--green);flex:none}
+#s4 .va{display:flex;align-items:center;gap:30px;margin:34px 0 30px}
+#s4 .va .lock{width:132px;height:132px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex:none}
+#s4 .va .lock .icon{width:84px;height:84px}
+#s4 .va .amt{font-family:"Bricolage";font-weight:800;font-size:132px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+#s4 .state{position:relative;height:74px}
+#s4 .state > *{position:absolute;left:0;top:0;height:74px;display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:700;font-size:32px;padding:0 24px;border:3px solid var(--navy)}
+#s4 .state .held{background:var(--blue);color:#fff}
+#s4 .state .ok{background:var(--green);color:#fff;border-color:var(--green)}
+#s4 .bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:38px}
+#s4 .bar div{font-size:14px;color:var(--mute);letter-spacing:.14em}
+#s4 .bar u{display:block;height:14px;background:#d9dfec;margin-bottom:12px;position:relative;text-decoration:none}
+#s4 .bar u i{position:absolute;inset:0;background:var(--blue);transform-origin:left}
+#s4 .bar div:last-child u i{background:var(--green)}
+#s4 .note{position:absolute;left:1070px;top:742px;width:720px;font-size:17px;line-height:1.7;color:var(--sky);letter-spacing:.14em}
+
+/* ---------- scene 5 : no sign-up fee, 9 % ---------- */
+#s5 .blk{position:absolute;top:120px}
+#s5 .b0{left:140px}#s5 .b9{left:1010px}
+#s5 .num{font-family:"Bricolage";font-weight:800;font-size:330px;line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+#s5 .b9 .num{color:var(--blue)}
+#s5 .lbl{font-family:"Bricolage";font-weight:700;font-size:58px;line-height:1.05;letter-spacing:-.02em;margin-top:26px}
+#s5 .sep{position:absolute;left:928px;top:150px;width:4px;height:520px;background:var(--navy);transform-origin:top}
+#s5 .ex{position:absolute;left:140px;top:748px;display:flex;align-items:center;gap:24px;padding:20px 30px;font-size:36px;font-weight:500;white-space:nowrap}
+#s5 .ex .k{font-size:15px;background:var(--navy);color:#fff;padding:8px 12px;letter-spacing:.14em}
+#s5 .ex b{color:var(--blue);font-weight:800}
+
+/* ---------- scene 6 : sign-off ---------- */
+#s6 .glow{position:absolute;left:50%;top:50%;width:1500px;height:1500px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,102,254,.4) 0%,rgba(7,40,99,0) 60%)}
+#s6 .logo{position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center}
+#s6 .logo img{width:520px}
+#s6 h1{position:absolute;left:0;right:0;top:268px;text-align:center;font-weight:800;font-size:160px;line-height:.98}
+#s6 h1 .fitbox{display:inline-block}
+#s6 h1 em{font-style:normal;color:var(--green)}
+#s6 .cta{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center}
+#s6 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:22px;background:var(--blue);color:#fff;border:4px solid #fff;box-shadow:10px 10px 0 0 #fff;font-weight:700;font-size:46px;padding:26px 50px;white-space:nowrap}
+#s6 .btn u{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:34px;background:#fff;color:var(--navy);padding:8px 16px;letter-spacing:.02em}
+#s6 .btn i{position:absolute;top:0;bottom:0;left:0;width:22%;background:rgba(255,255,255,.35)}
+#s6 .foot{position:absolute;left:0;right:0;top:846px;text-align:center;font-size:19px;color:var(--sky)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ===================== SCENE 1 — P1 P2 P3 : the daily grind ===================== -->
+<section class="scene navy" id="s1">
+  <div class="grid"></div>
+  <div class="kicker mono a" data-anim="fade .5s 0.15" data-t="kicker"></div>
+  <div class="line la bricolage a" data-anim="rise .5s @p1, dim .35s @p3-0.05" data-fit="1640"><span class="txt"><span data-t="s1a"></span><i class="a" data-anim="growX .4s @p3-0.1" data-ease="ease-out"></i></span></div>
+  <div class="line lb bricolage a" data-anim="rise .5s @p2, dim .35s @p3+0.1" data-fit="1640"><span class="txt"><span data-t="s1b"></span><i class="a" data-anim="growX .4s @p3+0.05" data-ease="ease-out"></i></span></div>
+  <div class="q1 bricolage a" data-anim="rise .5s @p3+0.15" data-t="s1q1" data-fit="1640"></div>
+  <div class="q2 bricolage a" data-anim="rise .5s @p3b" data-t="s1q2" data-fit="1640"></div>
+</section>
+
+<!-- ===================== SCENE 2 — P4 : requests come to you ===================== -->
+<section class="scene cream" id="s2">
+  <div class="grid"></div>
+  <div class="logo a" data-anim="fade .4s 0"><img src="assets/logo.svg" alt="Matijo"></div>
+  <h2 class="bricolage a" data-anim="rise .55s 0.05" data-t="s2h" data-fit="880"></h2>
+  <div class="stamp a" data-anim="stamp .4s @p4b" data-ease="ease-out" data-t="s2stamp" data-fit="760"></div>
+  <div class="zone">
+    <div class="ring a" data-anim="ring 1.9s 0.2, ring 1.9s 2.0" data-ease="ease-out"></div>
+    <div class="ring a" data-anim="ring 1.9s 0.8, ring 1.9s 2.6" data-ease="ease-out"></div>
+    <div class="ring a" data-anim="ring 1.9s 1.4, ring 1.9s 3.2" data-ease="ease-out"></div>
+    <div class="notif card a" data-anim="pop .5s @p4a-0.15">
+      <div class="nh mono"><div class="bell a" data-anim="bell .7s @p4a+0.25" data-ease="ease-in-out"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg></div><b data-t="n_new"></b><span data-t="n_now"></span></div>
+      <div class="nt" data-t="n_title"></div>
+      <div class="chips"><div class="chip"><b data-t="n_c1"></b></div><div class="chip"><span data-t="n_c2"></span></div></div>
+      <span class="badge" data-t="n_tag"></span>
+      <div class="pbtn" data-t="n_btn"></div>
+    </div>
+    <div class="ztag mono a" data-anim="fade .5s @p4a+0.45" data-t="s2tag"></div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 3 — P5 : your quote, your rates ===================== -->
+<section class="scene blue" id="s3">
+  <div class="grid"></div>
+  <h2 class="bricolage a" data-anim="rise .55s 0.05" data-t="s3h" data-fit="870"></h2>
+  <div class="p a" data-anim="rise .5s 0.55" data-t="s3p"></div>
+  <div class="quote card a" data-anim="dropIn .6s 0.05">
+    <div class="sent a" data-anim="stampR .4s @p5b+0.2" data-ease="ease-out" data-t="q_sent"></div>
+    <div class="qh mono"><b data-t="q_head"></b><span>N° 2026-014</span></div>
+    <div class="row a" data-anim="fade .35s 0.3"><span data-t="q1"></span><b data-money="760"></b></div>
+    <div class="row a" data-anim="fade .35s 0.5"><span data-t="q2"></span><b data-money="240"></b></div>
+    <div class="tot a" data-anim="fade .35s 0.7"><span data-t="q_total"></span><b id="total"></b></div>
+    <div class="pbtn a" data-anim="press .3s @p5b-0.05" data-ease="ease-in-out"><span data-t="q_btn"></span><i class="a" data-anim="ripple .55s @p5b-0.05" data-ease="ease-out"></i></div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 4 — P6 P7 : payment held, then paid ===================== -->
+<section class="scene navy" id="s4">
+  <div class="grid"></div>
+  <h2 class="bricolage a" data-anim="rise .55s 0.05" data-t="s4h" data-fit="870"></h2>
+  <div class="p a" data-anim="rise .5s @p6b+0.35" data-t="s4p" data-fit="880"></div>
+  <div class="paid bricolage a" data-anim="pop .45s @p7" data-t="s4paid" data-fit="880"></div>
+  <div class="vault card a" data-anim="slideL .55s 0.1">
+    <div class="vh mono"><div class="dot"></div><span data-t="v_head"></span></div>
+    <div class="va">
+      <div class="lock"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path class="a" data-anim="shackle .35s @p7b" style="transform-origin:16px 11px" d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v3"/></svg></div>
+      <div class="amt" data-money="1000"></div>
+    </div>
+    <div class="state"><div class="held a" data-anim="pop .35s @p6b, hide .15s @p7b"><span data-t="v_locked"></span></div><div class="ok a" data-anim="pop .35s @p7b+0.05">✓ <span data-t="v_paid"></span></div></div>
+    <div class="bar">
+      <div class="mono"><u><i class="a" data-anim="growX .5s 0.5" data-ease="ease-out"></i></u><span data-t="st1"></span></div>
+      <div class="mono"><u><i class="a" data-anim="growX .6s @p6e-0.3" data-ease="ease-out"></i></u><span data-t="st2"></span></div>
+      <div class="mono"><u><i class="a" data-anim="growX .45s @p7" data-ease="ease-out"></i></u><span data-t="st3"></span></div>
+    </div>
+  </div>
+  <div class="note mono a" data-anim="fade .5s @p7b+0.3" data-t="s4note"></div>
+</section>
+
+<!-- ===================== SCENE 5 — P8 P9 : no sign-up fee, 9 % ===================== -->
+<section class="scene cream" id="s5">
+  <div class="grid"></div>
+  <div class="blk b0">
+    <div class="num a" data-anim="scaleIn .45s @p8-0.05" data-t="s5zero"></div>
+    <div class="lbl a" data-anim="rise .45s @p8+0.25" data-t="s5a"></div>
+  </div>
+  <div class="sep a" data-anim="fade .4s @p9-0.2"></div>
+  <div class="blk b9">
+    <div class="num a" data-anim="scaleIn .45s @p9-0.05" data-t="s5nine"></div>
+    <div class="lbl a" data-anim="rise .45s @p9b-0.15" data-t="s5b"></div>
+  </div>
+  <div class="ex card a" data-anim="pop .45s @p9b+0.2"><span class="k mono" data-t="s5exk"></span><span data-t="s5ex"></span></div>
+</section>
+
+<!-- ===================== SCENE 6 — P10 P11 P12 : sign-off ===================== -->
+<section class="scene navy" id="s6">
+  <div class="glow a" data-anim="breathe 8s 0" data-ease="linear"></div>
+  <div class="logo a" data-anim="scaleIn .55s 0.1"><img src="assets/logo-white.svg" alt="Matijo"></div>
+  <h1 class="bricolage a" data-anim="rise .55s @p11-0.05"><span class="fitbox" data-t="s6h" data-fit="1700"></span></h1>
+  <div class="cta a" data-anim="pop .5s @p12-0.05"><div class="btn a" data-anim="nudge .7s @p12e+0.3" data-ease="ease-in-out"><span data-t="s6cta"></span><u>matijo.com →</u><i class="a" data-anim="sheen .9s @p12b" data-ease="ease-in-out"></i></div></div>
+  <div class="foot mono a" data-anim="fade .6s @p12+0.5" data-t="s6foot"></div>
+</section>
+
+<div id="wipe"></div>
+<div id="sub"></div>
+</div>
+
+<script>
+// One composition, several languages. The renderer calls applyLang(lang) then applyTimeline(timing).
+//  - data-t="key"      → text from lang.strings (HTML allowed)
+//  - data-money="760"  → amount in the language's money format
+//  - data-fit="W"      → font shrinks until the element is at most W px wide
+//  - data-anim="name dur start[, …]": start is scene-relative seconds, or "@anchor±d" where the
+//    anchor (p4 = start of phrase 4, p4e = its end, p4b = a marked word) is in voice-over seconds.
+// Every CSS animation is paused; seek(t) sets its currentTime, so rendering is deterministic.
+const COLORS = { navy:'#072863', blue:'#0066FE', green:'#53C287', cream:'#F5F3EE' };
+let TL = null, OFF = 0, MONEY = { prefix:'', suffix:' €', thousands:' ' };
+function money(n){
+  const s = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, MONEY.thousands);
+  return MONEY.prefix + s + MONEY.suffix;
+}
+function applyLang(lang){
+  document.documentElement.lang = lang.code;
+  MONEY = lang.money;
+  for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = lang.strings[el.dataset.t];
+  for (const el of document.querySelectorAll('[data-money]')) el.textContent = money(+el.dataset.money);
+  for (const el of document.querySelectorAll('[data-fit]')) {
+    const max = +el.dataset.fit; let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.offsetWidth > max && size > 20) { size -= 2; el.style.fontSize = size + 'px'; }
+  }
+}
+function when(r, start){
+  if (r[0] !== '@') return start + +r;
+  const m = /^@([a-z0-9]+)([+-][\d.]+)?$/.exec(r);
+  if (!m || TL.anchors[m[1]] === undefined) throw new Error('unknown anchor ' + r);
+  return TL.anchors[m[1]] + (m[2] ? +m[2] : 0) + OFF - TL.lead;
+}
+function applyTimeline(tl){
+  TL = tl; OFF = tl.voice_offset;
+  for (const [id,[start,end]] of Object.entries(tl.scenes)) {
+    const sc = document.getElementById(id);
+    sc.dataset.start = start; sc.dataset.end = end;
+    for (const el of sc.querySelectorAll('[data-anim]')) {
+      // First animation fills both ways; chained ones fill forwards only, otherwise their
+      // "from" state would override the earlier animation during their delay.
+      el.style.animation = el.dataset.anim.split(',').map((a,i) => {
+        const [n,d,r] = a.trim().split(/\s+/);
+        return `${n} ${d} ${Math.max(0, when(r, start)).toFixed(3)}s ${i ? 'forwards' : 'both'}`;
+      }).join(', ');
+      if (el.dataset.ease) el.style.animationTimingFunction = el.dataset.ease;
+    }
+  }
+  const sub = document.getElementById('sub');
+  sub.innerHTML = '';
+  for (const line of tl.subs) {
+    const sp = document.createElement('span');
+    sp.dataset.start = line.start; sp.dataset.end = line.end;
+    if (line.dark) sp.dataset.dark = 1;
+    sp.innerHTML = line.tokens.map((w,k) => `<b data-t0="${(line.times[k] + OFF - 0.06).toFixed(3)}">${w}</b>`).join(' ');
+    sub.appendChild(sp);
+  }
+}
+function seek(t){
+  for (const s of document.querySelectorAll('.scene')) {
+    const on = t >= +s.dataset.start && t < +s.dataset.end;
+    s.classList.toggle('on', on);
+    if (on) { // backdrop grid drifts one cell every 8 s (seamless)
+      const g = s.querySelector('.grid');
+      if (g) { const d = (t / 8 % 1) * 80; g.style.transform = `translate(${(-d).toFixed(2)}px,${(-d).toFixed(2)}px)`; }
+    }
+  }
+  for (const a of document.getAnimations()) {
+    a.pause();
+    if (a.effect.getTiming().easing === 'ease') a.effect.updateTiming({ easing: 'cubic-bezier(.2,.8,.2,1)' });
+    a.currentTime = t*1000;
+  }
+  // karaoke subtitles
+  const sub = document.getElementById('sub');
+  let dark = false;
+  for (const sp of sub.children) {
+    const on = t >= +sp.dataset.start && t < +sp.dataset.end;
+    sp.classList.toggle('on', on);
+    if (on && sp.dataset.dark) dark = true;
+    if (on) for (const b of sp.children) b.classList.toggle('said', t >= +b.dataset.t0);
+  }
+  sub.classList.toggle('dark', dark);
+  // scene transitions: a coloured panel sweeps across and fully covers the frame at each cut
+  const W = 1920 + 130, [cin, cout] = TL.wipe, wipe = document.getElementById('wipe');
+  let x = -W * 2;
+  for (const c of TL.cuts) {
+    let p = null;
+    if (t >= c.t - cin && t < c.t) { const u = (t - (c.t - cin)) / cin; p = -1 + u * u; }
+    else if (t >= c.t && t < c.t + cout) { const u = (t - c.t) / cout; p = 1 - (1 - u) * (1 - u); }
+    if (p !== null) {
+      x = W * p * c.dir;
+      const [s1, s2] = c.stripes.map(k => COLORS[k]);
+      wipe.style.background = COLORS[c.color];
+      wipe.style.boxShadow = `96px 0 0 0 ${s1},126px 0 0 0 ${s2},-96px 0 0 0 ${s1},-126px 0 0 0 ${s2}`;
+    }
+  }
+  wipe.style.transform = `translateX(${x.toFixed(1)}px)`;
+  // quote total counts up while the rows appear (scene 3)
+  const ca = TL.scenes.s3[0] + 0.6, cb = TL.scenes.s3[0] + 1.4;
+  const cp = Math.min(1, Math.max(0, (t - ca) / (cb - ca)));
+  document.getElementById('total').textContent = money((1 - Math.pow(1 - cp, 2)) * 1000);
+}
+window.seek = seek; window.applyLang = applyLang; window.applyTimeline = applyTimeline;
+window.ready = document.fonts.ready.then(() => true);
+</script>
+</body>
+</html>

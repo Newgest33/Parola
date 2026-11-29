@@ -1,0 +1,192 @@
+{
+ "code": "pt",
+ "money": {
+  "prefix": "€ ",
+  "suffix": "",
+  "thousands": "."
+ },
+ "voice": {
+  "file": "assets/voice-pt.mp3",
+  "name": "Dinis Voz",
+  "voice_id": "RROBrqjHiRb8zmRgGV11",
+  "generation": "B3kHNvLqwpHjYkdj1JCQ",
+  "other_take": "1fVTI9h7iQs9XnYCbSq9"
+ },
+ "phrases": [
+  "Procurar clientes.",
+  "Correr atrás dos pagamentos.",
+  "E se fizesse simplesmente o seu trabalho?",
+  "Na Matijo, os pedidos de particulares vêm ter consigo.",
+  "Envia o seu orçamento, com as suas tarifas.",
+  "O pagamento fica retido antes de começar.",
+  "Trabalho validado: é pago.",
+  "Sem custo de registo.",
+  "Nove por cento de comissão, apenas quando recebe.",
+  "Matijo.",
+  "Faça crescer a sua atividade.",
+  "Crie o seu perfil em matijo ponto com."
+ ],
+ "marks": {
+  "p3b": [
+   3,
+   4
+  ],
+  "p4b": [
+   4,
+   6
+  ],
+  "p5b": [
+   5,
+   4
+  ],
+  "p6b": [
+   6,
+   3
+  ],
+  "p7b": [
+   7,
+   2
+  ],
+  "p9b": [
+   9,
+   5
+  ],
+  "p12b": [
+   12,
+   5
+  ],
+  "p4a": [
+   4,
+   3
+  ]
+ },
+ "subs": [
+  {
+   "phrases": [
+    1
+   ],
+   "text": "Procurar clientes."
+  },
+  {
+   "phrases": [
+    2
+   ],
+   "text": "Correr atrás dos pagamentos."
+  },
+  {
+   "phrases": [
+    3
+   ],
+   "text": "E se fizesse simplesmente o seu trabalho?"
+  },
+  {
+   "phrases": [
+    4
+   ],
+   "text": "Na Matijo, os pedidos de particulares vêm ter consigo."
+  },
+  {
+   "phrases": [
+    5
+   ],
+   "text": "Envia o seu orçamento, com as suas tarifas."
+  },
+  {
+   "phrases": [
+    6
+   ],
+   "text": "O pagamento fica retido antes de começar."
+  },
+  {
+   "phrases": [
+    7
+   ],
+   "text": "Trabalho validado: é pago."
+  },
+  {
+   "phrases": [
+    8
+   ],
+   "text": "Sem custo de registo."
+  },
+  {
+   "phrases": [
+    9
+   ],
+   "text": "9&nbsp;% de comissão, apenas quando recebe.",
+   "map": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "phrases": [
+    10,
+    11
+   ],
+   "text": "Matijo. Faça crescer a sua atividade."
+  },
+  {
+   "phrases": [
+    12
+   ],
+   "text": "Crie o seu perfil em matijo.com",
+   "map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "strings": {
+  "kicker": "Para prestadores",
+  "s1a": "Procurar clientes.",
+  "s1b": "Correr atrás dos pagamentos.",
+  "s1q1": "E se fizesse simplesmente",
+  "s1q2": "<em>o seu trabalho</em>?",
+  "s2h": "Os pedidos<br>vêm ter <em>consigo.</em>",
+  "s2stamp": "Sem prospeção.",
+  "n_new": "Novo pedido",
+  "n_now": "agora mesmo",
+  "n_title": "Sala e corredor para pintar",
+  "n_c1": "Pintura",
+  "n_c2": "Howald",
+  "n_tag": "Trabalho já descrito pelo cliente",
+  "n_btn": "Enviar orçamento →",
+  "s2tag": "Conforme a sua profissão e a sua zona",
+  "s3h": "O seu orçamento,<br><em>as suas tarifas.</em>",
+  "s3p": "As suas disponibilidades, os seus serviços: é você que decide.",
+  "q_head": "O seu orçamento",
+  "q1": "Mão de obra · 2 dias",
+  "q2": "Tinta e materiais",
+  "q_total": "Total",
+  "q_btn": "Enviar orçamento →",
+  "q_sent": "Orçamento enviado ✓",
+  "s4h": "Pagamento<br><em>retido.</em>",
+  "s4p": "Antes mesmo de começar.",
+  "s4paid": "Trabalho validado:<br>é pago.",
+  "v_head": "Orçamento aceite pelo cliente",
+  "v_locked": "Retido",
+  "v_paid": "Transferido para a sua conta",
+  "st1": "Orçamento aceite",
+  "st2": "Trabalho",
+  "st3": "Validação",
+  "s4note": "Ou automaticamente 7 dias depois de o dar por terminado, salvo litígio · Pagamento Stripe",
+  "s5zero": "€ 0",
+  "s5a": "de custo<br>de registo",
+  "s5nine": "9 %",
+  "s5b": "de comissão,<br>apenas quando<br>recebe",
+  "s5exk": "Exemplo",
+  "s5ex": "Orçamento aceite de € 1.000 → <b>€ 910 para si</b>",
+  "s6h": "Faça crescer<br>a sua <em>atividade.</em>",
+  "s6cta": "Criar o meu perfil",
+  "s6foot": "Os primeiros a registar-se em cada área recebem os primeiros pedidos."
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "code": "it",
+ "money": {
+  "prefix": "",
+  "suffix": " €",
+  "thousands": ""
+ },
+ "voice": {
+  "file": "assets/voice-it.mp3",
+  "name": "Alfio - Voce fresca e moderna",
+  "voice_id": "3arxYWHh1h73mJX4m0Fi",
+  "generation": "qvKl64eTfgTLtluLM5oi",
+  "other_take": "JwvYGxVK6gtdv53piJJa"
+ },
+ "phrases": [
+  "Cercare clienti.",
+  "Rincorrere i pagamenti.",
+  "E se facessi semplicemente il tuo mestiere?",
+  "Su Matijo, le richieste dei privati arrivano da te.",
+  "Invii il tuo preventivo, con le tue tariffe.",
+  "Il pagamento è bloccato prima che tu inizi.",
+  "Lavoro confermato: vieni pagato.",
+  "Nessun costo di iscrizione.",
+  "Nove per cento di commissione, solo quando vieni pagato.",
+  "Matijo.",
+  "Sviluppa la tua attività.",
+  "Crea il tuo profilo su matijo punto com."
+ ],
+ "marks": {
+  "p3b": [
+   3,
+   4
+  ],
+  "p4b": [
+   4,
+   6
+  ],
+  "p5b": [
+   5,
+   4
+  ],
+  "p6b": [
+   6,
+   3
+  ],
+  "p7b": [
+   7,
+   2
+  ],
+  "p9b": [
+   9,
+   5
+  ],
+  "p12b": [
+   12,
+   5
+  ],
+  "p4a": [
+   4,
+   3
+  ]
+ },
+ "subs": [
+  {
+   "phrases": [
+    1
+   ],
+   "text": "Cercare clienti."
+  },
+  {
+   "phrases": [
+    2
+   ],
+   "text": "Rincorrere i pagamenti."
+  },
+  {
+   "phrases": [
+    3
+   ],
+   "text": "E se facessi semplicemente il tuo mestiere?"
+  },
+  {
+   "phrases": [
+    4
+   ],
+   "text": "Su Matijo, le richieste dei privati arrivano da te."
+  },
+  {
+   "phrases": [
+    5
+   ],
+   "text": "Invii il tuo preventivo, con le tue tariffe."
+  },
+  {
+   "phrases": [
+    6
+   ],
+   "text": "Il pagamento è bloccato prima che tu inizi."
+  },
+  {
+   "phrases": [
+    7
+   ],
+   "text": "Lavoro confermato: vieni pagato."
+  },
+  {
+   "phrases": [
+    8
+   ],
+   "text": "Nessun costo di iscrizione."
+  },
+  {
+   "phrases": [
+    9
+   ],
+   "text": "9&nbsp;% di commissione, solo quando vieni pagato.",
+   "map": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "phrases": [
+    10,
+    11
+   ],
+   "text": "Matijo. Sviluppa la tua attività."
+  },
+  {
+   "phrases": [
+    12
+   ],
+   "text": "Crea il tuo profilo su matijo.com",
+   "map": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "strings": {
+  "kicker": "Per i professionisti",
+  "s1a": "Cercare clienti.",
+  "s1b": "Rincorrere i pagamenti.",
+  "s1q1": "E se facessi semplicemente",
+  "s1q2": "<em>il tuo mestiere</em>?",
+  "s2h": "Le richieste<br>arrivano <em>da te.</em>",
+  "s2stamp": "Senza prospezione.",
+  "n_new": "Nuova richiesta",
+  "n_now": "adesso",
+  "n_title": "Soggiorno e corridoio da tinteggiare",
+  "n_c1": "Tinteggiatura",
+  "n_c2": "Howald",
+  "n_tag": "Lavoro già descritto dal cliente",
+  "n_btn": "Invia un preventivo →",
+  "s2tag": "In base al tuo mestiere e alla tua zona",
+  "s3h": "Il tuo preventivo,<br><em>le tue tariffe.</em>",
+  "s3p": "Le tue disponibilità, i tuoi servizi: sei tu a decidere.",
+  "q_head": "Il tuo preventivo",
+  "q1": "Manodopera · 2 giorni",
+  "q2": "Pittura e materiali",
+  "q_total": "Totale",
+  "q_btn": "Invia il preventivo →",
+  "q_sent": "Preventivo inviato ✓",
+  "s4h": "Pagamento<br><em>bloccato.</em>",
+  "s4p": "Prima ancora che tu inizi.",
+  "s4paid": "Lavoro confermato:<br>vieni pagato.",
+  "v_head": "Preventivo accettato dal cliente",
+  "v_locked": "Bloccato",
+  "v_paid": "Versato sul tuo conto",
+  "st1": "Preventivo accettato",
+  "st2": "Lavoro",
+  "st3": "Conferma",
+  "s4note": "O automaticamente 7 giorni dopo la fine dichiarata, salvo contestazione · Pagamento Stripe",
+  "s5zero": "0 €",
+  "s5a": "di costo<br>di iscrizione",
+  "s5nine": "9 %",
+  "s5b": "di commissione,<br>solo quando<br>vieni pagato",
+  "s5exk": "Esempio",
+  "s5ex": "Preventivo accettato di 1000 € → <b>910 € per te</b>",
+  "s6h": "Sviluppa<br>la tua <em>attività.</em>",
+  "s6cta": "Crea il mio profilo",
+  "s6foot": "I primi iscritti in ogni mestiere ricevono le prime richieste."
+ }
+}
