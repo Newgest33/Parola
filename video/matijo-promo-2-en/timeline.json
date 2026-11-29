@@ -1,5 +1,5 @@
 {
- "_comment": "English version of ad 2 (“Get it fixed.”). Timings follow take A of the English voice-over (generation Mw7bJSO5dhwbsTrY4O29), with the three sentences that say “Matijo” replaced by generation oK9hHd5QwuaCwtP7G0Ak, where the name is written in IPA (/matiˈʒo/) so it is said the French way (27.5 s in all). Video time = audio time + voice_offset; with 1.2 s the music's groove (6.9 s, first cut) lands 0.2 s before “On Matijo”. Scene starts sit on whole frames (30 fps). words, typing and counter are in audio seconds.",
+ "_comment": "English version of ad 2 (“Get it fixed.”). Timings follow take A of the English voice-over (generation Mw7bJSO5dhwbsTrY4O29), with the three sentences that say “Matijo” replaced by generation oK9hHd5QwuaCwtP7G0Ak, where the name is written in IPA (/matiˈʒo/) so it is said the French way; the original “On” is kept and a spoken “slash” is cut out (27.1 s in all). Video time = audio time + voice_offset; with 1.2 s the music's groove (6.9 s, first cut) lands 0.2 s before “On Matijo”. Scene starts sit on whole frames (30 fps). words, typing and counter are in audio seconds.",
  "duration": 29.4,
  "voice_offset": 1.2,
  "voice_gain_db": 5,
@@ -20,7 +20,7 @@
   [0, 0.32, 0.56, 0.68, 0.8],
   [1.52, 1.68, 2.08, 2.4, 2.56, 2.92, 3.04, 3.28],
   [3.98, 4.32, 4.64, 4.8, 5.04, 5.2],
-  [5.91, 6.11, 6.79, 7.35, 7.51, 7.67, 8.17, 8.47, 8.63],
+  [5.92, 6.02, 6.84, 7.4, 7.56, 7.72, 8.22, 8.52, 8.68],
   [9.36, 10.0, 10.72, 11.12, 11.84],
   [12.58, 13.6, 13.92, 14.66, 14.88],
   [15.9, 16.24, 16.56, 17.2, 17.48],
@@ -28,7 +28,7 @@
   [19.16, 19.44, 19.76, 20.24],
   [20.84, 21.04, 21.28, 21.44, 21.76, 22.0, 22.24, 22.6, 22.72],
   [23.45, 24.31, 24.54, 24.74],
-  [25.5, 25.88]
+  [25.5, 25.76]
  ],
  "music": {"intro_until": 6.85, "intro_gain_db": -2, "volume": 0.55, "duck_threshold": 0.018, "duck_ratio": 6},
  "sfx": [["pop", 1.2, 0.3], ["pop", 1.52, 0.3], ["pop", 2.01, 0.35], ["click-soft", 3.7, 0.6], ["click-soft", 5.42, 0.6], ["whoosh-short", 6.6, 0.8], ["impact-bass-1", 6.9, 0.5], ["typing", 7.58, 0.3], ["typing", 7.95, 0.3], ["typing", 8.34, 0.3], ["pop", 8.83, 0.35], ["pop", 8.98, 0.35], ["impact-bass-1", 9.33, 0.45], ["click-soft", 9.73, 0.8], ["whoosh-short", 10.0, 0.7], ["pop", 10.54, 0.45], ["pop", 11.14, 0.45], ["pop", 11.88, 0.45], ["pop", 12.97, 0.45], ["sparkle", 13.89, 0.4], ["pop", 15.83, 0.4], ["whoosh-short", 16.6, 0.7], ["pop", 17.23, 0.4], ["pop", 17.48, 0.4], ["pop", 17.73, 0.4], ["click-soft", 18.94, 0.6], ["impact-bass-1", 19.54, 0.45], ["chime", 19.63, 0.4], ["whoosh-short", 19.9, 0.7], ["click-soft", 21.43, 0.9], ["pop", 21.87, 0.35], ["pop", 22.54, 0.35], ["click-soft", 23.36, 0.8], ["chime", 23.84, 0.5], ["whoosh-short", 24.1, 0.7], ["impact-bass-1", 24.55, 0.5], ["pop", 26.3, 0.4], ["pop", 26.48, 0.4], ["pop", 26.68, 0.45], ["sparkle", 27.1, 0.35]]

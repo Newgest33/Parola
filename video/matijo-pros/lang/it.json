@@ -6,11 +6,26 @@
   "thousands": ""
  },
  "voice": {
-  "file": "assets/voice-it.mp3",
-  "name": "Alfio - Voce fresca e moderna",
-  "voice_id": "3arxYWHh1h73mJX4m0Fi",
-  "generation": "qvKl64eTfgTLtluLM5oi",
-  "other_take": "JwvYGxVK6gtdv53piJJa"
+  "file": "assets/voice-it.wav",
+  "engine": "kokoro-local",
+  "name": "im_nicola (Kokoro-82M, modèle libre Apache-2.0)",
+  "elevenlabs_previous": {
+   "file": "assets/voice-it.mp3",
+   "name": "Alfio - Voce fresca e moderna",
+   "voice_id": "3arxYWHh1h73mJX4m0Fi",
+   "generation": "qvKl64eTfgTLtluLM5oi",
+   "other_take": "JwvYGxVK6gtdv53piJJa"
+  }
+ },
+ "local": {
+  "voice": "im_nicola",
+  "lang": "it",
+  "speed": 1.1,
+  "pause": 0.2,
+  "scene_pause": 0.32,
+  "phonemes": {
+   "matˈijo": "matiʒˈo"
+  }
  },
  "say": {
   "Matijo": "/matiˈʒo/",

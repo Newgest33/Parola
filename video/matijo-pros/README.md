@@ -27,6 +27,7 @@ d'activité. La demande et le devis affichés sont des exemples fictifs.
 - `lang/<code>.words.json` — transcription horodatée de la prise (ElevenLabs Scribe).
 - `lang/<code>.timing.json` — produit par `align.py` : ancres, coupes, sous-titres karaoké, placement de la musique.
 - `align.py`, `render.cjs`, `synth-sfx.py`, `build-sfx.py`, `mux.sh` — voir « Refaire le rendu ».
+- `tts-local.py` — voix générée localement avec Kokoro ; `asr-check.py` — vérification par reconnaissance vocale.
 
 ## Voix et musique (ElevenLabs)
 Flow : https://elevenlabs.io/app/flows/2cLrB5xAwduhnzoQsJly
@@ -35,7 +36,7 @@ Flow : https://elevenlabs.io/app/flows/2cLrB5xAwduhnzoQsJly
 |---|---|---|---|
 | Français | Nico (`MAZdzkb78f8SA7DNBT41`) | `jTFabqVojI7GPPLabqud` | `Xu8ZUCWnIqDtHnlkkEJM` |
 | Portugais du Portugal | Dinis Voz (`RROBrqjHiRb8zmRgGV11`) | `B3kHNvLqwpHjYkdj1JCQ` | `1fVTI9h7iQs9XnYCbSq9` |
-| Italien | Alfio - Voce fresca e moderna (`3arxYWHh1h73mJX4m0Fi`) | `qvKl64eTfgTLtluLM5oi` | `JwvYGxVK6gtdv53piJJa` |
+| Italien | **Kokoro `im_nicola`, générée localement** (`tts-local.py`) | — | ancienne voix ElevenLabs Alfio (`3arxYWHh1h73mJX4m0Fi`) : `qvKl64eTfgTLtluLM5oi`, `JwvYGxVK6gtdv53piJJa` |
 
 Musique : pop-rock instrumentale 30 s (eleven_music_v2_5), generation `DNP1EbxiFXFZIY4scIJ0`.
 Sa rythmique entre à 8,55 s ; `align.py` rogne le début pour qu'elle tombe sur la première coupe,
@@ -46,17 +47,37 @@ signées s'obtiennent via l'outil ElevenLabs `creative_get_generations` et point
 `elevenlabsusercontent.com` (domaine autorisé dans l'environnement « Par défaut »).
 
 ## Prononciation de « Matijo »
-Selon la langue, la voix peut lire le nom à sa façon (en italien, la lettre j se lit « i »). Pour l'imposer,
-le fichier de langue reçoit `"say": {"Matijo": "/matiˈʒo/", "matijo": "/matiˈʒo/"}` : eleven_v4 lit comme
-une prononciation ce qui est écrit en alphabet phonétique entre deux barres obliques.
-`python3 align.py <code> --script` affiche alors le texte exact à envoyer au générateur de voix, et
-`align.py` accepte la transcription qui en revient.
+Le nom doit se dire comme en français, « ma-ti-jo » avec un j doux, dans toutes les langues.
+Certaines voix le lisent à leur façon : en italien, la lettre j se lit « i », et l'ancienne voix
+italienne disait « Matillo ».
 
-**Italien : correction en attente.** `lang/it.json` contient déjà ce réglage, mais la voix
-`assets/voice-it.mp3` est encore l'ancienne prise : le quota ElevenLabs était épuisé (1 crédit restant,
-137 nécessaires pour les trois phrases concernées, environ 430 pour la voix entière). Dès qu'il y a des
-crédits : générer la voix avec le texte de `python3 align.py it --script` (voix Alfio), la transcrire dans
-`lang/it.words.json`, puis relancer les quatre commandes ci-dessous pour `it`.
+**Italien : voix locale, gratuite.** La voix italienne est désormais générée sur la machine avec le
+modèle libre Kokoro-82M (poids sous Apache-2.0, usage commercial permis), voix `im_nicola`. Ce moteur
+permet d'imposer les sons d'un mot : `"local.phonemes": {"matˈijo": "matiʒˈo"}` dans `lang/it.json`.
+
+```
+pip install kokoro-onnx soundfile
+mkdir -p models && cd models
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+cd .. && python3 tts-local.py it      # → assets/voice-it.wav + lang/it.words.json
+```
+
+`tts-local.py` synthétise chaque phrase séparément et les assemble avec des pauses fixes. Les temps des
+mots à l'intérieur d'une phrase sont estimés, ce qui suffit pour les sous-titres et les animations.
+Kokoro propose aussi des voix françaises (`ff_siwis`), portugaises du Brésil (`pm_alex`, `pm_santa`,
+`pf_dora`) et anglaises : il suffit d'ajouter un bloc `local` au fichier de langue.
+
+**Avec ElevenLabs.** `"say": {"Matijo": "/matiˈʒo/"}` écrit le nom en alphabet phonétique dans le texte
+envoyé (`python3 align.py <code> --script`). À l'usage, cette notation n'est pas fiable : sur la pub
+anglaise, eleven_v4 a une fois avalé le mot précédent et une fois lu la barre oblique à voix haute.
+Toujours vérifier le résultat.
+
+**Vérifier une voix.** `python3 asr-check.py it assets/voice-it.wav` fait écouter le fichier par un
+outil de reconnaissance vocale indépendant (Whisper small). Résultats relevés : ancienne voix italienne
+« Su Matillo… », nouvelle voix « Su Matijó… » ; voix française et portugaise « Matijo ».
+La transcription renvoyée par ElevenLabs pour ses propres voix n'est pas une vérification : elle
+reprend le texte envoyé, avec des horodatages.
 
 ## Refaire le rendu
 ```

@@ -26,21 +26,13 @@ with the name written in IPA between slashes, which eleven_v4 reads as a pronunc
 > /matiˈʒo/. Get it fixed.
 > Visit /matiˈʒo/ dot com.
 
-That clip is spliced into take A at the pauses around each sentence (take A 0–5.91 s, clip 0–3.03 s,
-take A 8.94–23.43 s, clip 3.57–5.19 s, take A 25.05–25.48 s, clip from 5.64 s), +0.9 dB on the clip.
-For any new recording in a language whose voice misreads the name, write `/matiˈʒo/` in the script.
-- **Music**: same track as the French version, generation `1XEID0rO4GhUsQy06xsw` → `assets/music.mp3`.
-
-Neither file is versioned. Signed URLs come from the ElevenLabs tool `creative_get_generations`
-and point to `elevenlabsusercontent.com` (allowed in the “Par défaut” environment).
-
-Voice-over text:
-> Need work done at home? The hardest part is finding the right pro. And paying with peace of mind.
-> On Matijo, describe what you need, free of charge.
-> Plumbing, cleaning, I.T. services, gardening: twenty-one service categories, in Luxembourg.
-> Get real quotes, not estimates.
-> Choose. Your money stays held: the pro is paid when you approve the work.
-> Matijo. Get it fixed. Visit matijo dot com.
+The notation was only partly reliable: the clip dropped the word “On” and read one slash aloud
+(“Visit slash Matijo dot com”), as an independent speech recogniser showed. The splice therefore keeps
+the original “On” and cuts the spoken “slash” out:
+take A 0–6.04 s crossfaded into clip 0.065–2.985 s, take A 8.94–23.43 s, clip 3.57–5.19 s,
+take A 25.05–25.48 s, clip 5.64–5.909 s crossfaded into clip from 6.314 s; +0.9 dB on the clip.
+Whisper small now hears: “On Matijo, describe what you need. … Matijo, get it fixed. Visit matijo.com.”
+Check any new recording the same way (`../matijo-pros/asr-check.py`).
 
 ## Re-render
 ```
