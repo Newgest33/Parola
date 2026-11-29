@@ -45,6 +45,19 @@ Les fichiers audio ne sont pas versionnés : `assets/voice-<code>.mp3` et `asset
 signées s'obtiennent via l'outil ElevenLabs `creative_get_generations` et pointent sur
 `elevenlabsusercontent.com` (domaine autorisé dans l'environnement « Par défaut »).
 
+## Prononciation de « Matijo »
+Selon la langue, la voix peut lire le nom à sa façon (en italien, la lettre j se lit « i »). Pour l'imposer,
+le fichier de langue reçoit `"say": {"Matijo": "/matiˈʒo/", "matijo": "/matiˈʒo/"}` : eleven_v4 lit comme
+une prononciation ce qui est écrit en alphabet phonétique entre deux barres obliques.
+`python3 align.py <code> --script` affiche alors le texte exact à envoyer au générateur de voix, et
+`align.py` accepte la transcription qui en revient.
+
+**Italien : correction en attente.** `lang/it.json` contient déjà ce réglage, mais la voix
+`assets/voice-it.mp3` est encore l'ancienne prise : le quota ElevenLabs était épuisé (1 crédit restant,
+137 nécessaires pour les trois phrases concernées, environ 430 pour la voix entière). Dès qu'il y a des
+crédits : générer la voix avec le texte de `python3 align.py it --script` (voix Alfio), la transcrire dans
+`lang/it.words.json`, puis relancer les quatre commandes ci-dessous pour `it`.
+
 ## Refaire le rendu
 ```
 python3 synth-sfx.py sfx-synth          # effets sonores synthétisés, une fois

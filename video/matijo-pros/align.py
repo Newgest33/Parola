@@ -6,13 +6,25 @@ Inputs : comp.json, lang/<code>.json (phrases, marks, subtitle lines), lang/<cod
 Output : anchors in voice seconds (pN = start of phrase N, pNe = its end, named marks), scene cuts
          on whole tenths of a second (a multiple of the 30 fps frame grid), karaoke subtitles, and
          the music placement that puts the groove entry on the first cut.
-Usage  : python3 align.py fr
+Usage  : python3 align.py fr            → writes lang/fr.timing.json
+         python3 align.py it --script   → prints the text to send to the voice generator
+
+A language file may hold "say": {"Matijo": "/matiˈʒo/"} to force how a word is spoken: eleven_v4 reads
+IPA between slashes as a pronunciation. --script applies it, and the transcript check accepts either form.
 """
 import json, re, subprocess, sys, pathlib
 here = pathlib.Path(__file__).resolve().parent
 code = sys.argv[1]
 comp = json.load(open(here / 'comp.json'))
 lang = json.load(open(here / 'lang' / f'{code}.json'))
+say = lang.get('say', {})
+if '--script' in sys.argv:
+    def spoken_form(tok):
+        m = re.fullmatch(r'(\W*)(.*?)(\W*)', tok, flags=re.S)
+        return m.group(1) + say.get(m.group(2), m.group(2)) + m.group(3)
+    for sc in comp['scenes']:
+        print(' '.join(' '.join(spoken_form(t) for t in lang['phrases'][n - 1].split()) for n in sc['phrases']) + '\n')
+    sys.exit(0)
 words = json.load(open(here / 'lang' / f'{code}.words.json'))['words']
 
 def is_word(s): return bool(re.sub(r'[\W_]+', '', s))
@@ -21,7 +33,8 @@ spoken = [w for w in words if is_word(w['text'])]
 script = [[t for t in p.split() if is_word(t)] for p in lang['phrases']]
 flat = [t for p in script for t in p]
 assert len(flat) == len(spoken), f'{code}: script has {len(flat)} words, transcript {len(spoken)}'
-bad = [(a, b['text']) for a, b in zip(flat, spoken) if norm(a) != norm(b['text'])]
+forms = lambda tok: {norm(tok)} | {norm(tok.replace(k, v)) for k, v in say.items() if k in tok}
+bad = [(a, b['text']) for a, b in zip(flat, spoken) if norm(b['text']) not in forms(a)]
 assert not bad, f'{code}: transcript differs from script: {bad}'
 
 # pauses actually present in the audio, to tighten the transcript's phrase boundaries
