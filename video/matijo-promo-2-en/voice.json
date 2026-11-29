@@ -1,0 +1,58 @@
+{
+ "_comment": "English voice-over generated locally with Kokoro-82M: python3 ../matijo-pros/tts-local.py --spec voice.json",
+ "phrases": [
+  "Need work done at home?",
+  "The hardest part is finding the right pro.",
+  "And paying with peace of mind.",
+  "On Matijo, describe what you need, free of charge.",
+  "Plumbing, cleaning, I.T. services, gardening:",
+  "twenty-one service categories, in Luxembourg.",
+  "Get real quotes, not estimates.",
+  "Choose.",
+  "Your money stays held:",
+  "the pro is paid when you approve the work.",
+  "Matijo.",
+  "Get it fixed.",
+  "Visit matijo dot com."
+ ],
+ "scenes": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12,
+   13
+  ]
+ ],
+ "local": {
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "speed": 1.18,
+  "pause": 0.2,
+  "scene_pause": 0.32,
+  "phonemes": {
+   "matˈɪdʒəʊ": "matiʒˈəʊ",
+   "ˈaɪ.tˈiː. ": "ˌaɪtˈiː "
+  }
+ },
+ "out_audio": "assets/voice.wav",
+ "out_words": "words.json"
+}

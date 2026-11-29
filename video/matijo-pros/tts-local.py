@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Generate a voice-over locally, for free, with the open Kokoro-82M model (Apache-2.0 weights).
 
-    python3 tts-local.py it            → assets/voice-it.wav + lang/it.words.json
+    python3 tts-local.py it                    → assets/voice-it.wav + lang/it.words.json
+    python3 tts-local.py --spec voice.json     → for another project: a JSON file holding "phrases",
+                                                 "local", "scenes" (lists of phrase numbers that belong
+                                                 together), "out_audio" and "out_words", paths relative to it
 
 Needs `pip install kokoro-onnx soundfile` and the two model files in models/ (see README).
 Settings come from "local" in lang/<code>.json:
@@ -22,10 +25,17 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 here = pathlib.Path(__file__).resolve().parent
-code = sys.argv[1]
-comp = json.load(open(here / 'comp.json'))
-lang = json.load(open(here / 'lang' / f'{code}.json'))
-cfg = lang['local']
+if sys.argv[1] == '--spec':
+    spec_path = pathlib.Path(sys.argv[2]).resolve(); base = spec_path.parent
+    spec = json.load(open(spec_path))
+    phrases, cfg, scenes = spec['phrases'], spec['local'], spec['scenes']
+    out_audio, out_words = base / spec['out_audio'], base / spec['out_words']
+else:
+    code = sys.argv[1]; base = here
+    lang = json.load(open(here / 'lang' / f'{code}.json'))
+    phrases, cfg = lang['phrases'], lang['local']
+    scenes = [s['phrases'] for s in json.load(open(here / 'comp.json'))['scenes']]
+    out_audio, out_words = here / lang['voice']['file'], here / 'lang' / f'{code}.words.json'
 PAUSE_IN_SCENE, PAUSE_BETWEEN_SCENES = cfg.get('pause', 0.34), cfg.get('scene_pause', 0.5)
 
 kokoro = Kokoro(str(here / 'models' / 'kokoro-v1.0.onnx'), str(here / 'models' / 'voices-v1.0.bin'))
@@ -55,9 +65,9 @@ def speech_bounds(x, floor_db=-36.0, win=240):
         else: i += 1
     return a * win, b * win, gaps
 
-scene_of = {n: k for k, s in enumerate(comp['scenes']) for n in s['phrases']}
+scene_of = {n: k for k, group in enumerate(scenes) for n in group}
 audio, words, t = [], [], 0.0
-for n, phrase in enumerate(lang['phrases'], 1):
+for n, phrase in enumerate(phrases, 1):
     ph = phonemise(phrase)
     x, sr = kokoro.create(ph, voice=cfg['voice'], speed=cfg.get('speed', 1.0), is_phonemes=True, trim=False)
     assert sr == SR
@@ -86,13 +96,11 @@ for n, phrase in enumerate(lang['phrases'], 1):
             words.append({'text': w, 'type': 'word', 'start': round(t + w0 / SR, 3), 'end': round(t + w1 / SR, 3)})
     print(f'p{n:<2d} {t:6.2f}–{t + len(seg) / SR:6.2f}  {ph}')
     audio.append(seg); t += len(seg) / SR
-    if n < len(lang['phrases']):
+    if n < len(phrases):
         gap = PAUSE_IN_SCENE if scene_of[n] == scene_of[n + 1] else PAUSE_BETWEEN_SCENES
         audio.append(np.zeros(int(gap * SR), dtype=seg.dtype)); t += gap
 out = np.concatenate(audio + [np.zeros(int(0.15 * SR), dtype=np.float32)])
 out = out / max(1e-9, np.abs(out).max()) * 0.89
-dest = here / lang['voice']['file']
-sf.write(dest, out, SR, subtype='PCM_16')
-json.dump({'words': words, 'source': f"estimated by tts-local.py ({cfg['voice']}, Kokoro-82M)"},
-          open(here / 'lang' / f'{code}.words.json', 'w'), ensure_ascii=False)
-print(f'{dest.relative_to(here)}: {len(out) / SR:.2f} s · {len(words)} words → lang/{code}.words.json')
+sf.write(out_audio, out, SR, subtype='PCM_16')
+json.dump({'words': words, 'source': f"estimated by tts-local.py ({cfg['voice']}, Kokoro-82M)"}, open(out_words, 'w'), ensure_ascii=False)
+print(f'{out_audio}: {len(out) / SR:.2f} s · {len(words)} words → {out_words}')

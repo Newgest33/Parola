@@ -6,3 +6,5 @@ assets/voice*.mp3
 sfx-synth/
 render.log
 assets/music*.mp3
+assets/voice*.wav
+voice-proc.wav
