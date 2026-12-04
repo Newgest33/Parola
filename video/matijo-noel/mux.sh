@@ -2,6 +2,7 @@
 # Assemble the film: picture + voice-over (each phrase cut out of the take and placed at its time in
 # timeline.json) + score + sound effects. The voice is brought to a fixed loudness, the score dips
 # gently under it, and the mix is finished at -16 LUFS with a true-peak ceiling near -1.5 dBTP.
+# The picture is re-encoded for phones and in-app players (H.264 High, level 4.1, capped bitrate).
 #   bash mux.sh   → matijo-noel-vitrines.mp4
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -34,5 +35,6 @@ ffmpeg -y -hide_banner -loglevel error -i out/voice-proc.wav -i out/music.wav -i
 I=$(loud out/mix.wav); GAIN=$(python3 -I -c "print(round(-16.0-($I),2))")
 ffmpeg -y -hide_banner -loglevel error -i out/video.mp4 -i out/mix.wav \
   -filter_complex "[1]volume=${GAIN}dB,alimiter=limit=0.84:attack=5:release=50:level=disabled[a]" \
-  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest matijo-noel-vitrines.mp4
+  -map 0:v -map "[a]" -c:v libx264 -preset slow -profile:v high -level:v 4.1 -refs 3 -crf 23 -maxrate 6M -bufsize 12M \
+  -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest matijo-noel-vitrines.mp4
 echo "matijo-noel-vitrines.mp4 (voix ${VN} dB puis ${VG} dB, mix à ${I} LUFS, gain ${GAIN} dB)"
