@@ -1,0 +1,42 @@
+{
+ "_comment": "Film de Noël « Une étoile sur la vitre », vertical 1080×1920, 33 s. Dix mesures de 3,4 s : les plans changent sur les mesures. La voix (ElevenLabs, Nico, generation uSvDppVwJjuOOIhzUSgH) est découpée aux pauses et chaque phrase est placée à « at ». Tous les temps sont en secondes de film, sauf seg et speech_from qui sont en secondes de la prise.",
+ "duration": 33.0,
+ "fps": 30,
+ "size": [1080, 1920],
+ "bar": 3.4,
+ "shots": {"street": [0, 3.4], "glass": [3.4, 10.2], "window": [10.2, 17.0], "you": [17.0, 23.8], "logo": [23.8, 33.0]},
+ "cues": {"bloom": 10.2, "focus": 17.0, "logo": 23.8, "cta": 27.6},
+ "voice": {"file": "assets/voice-raw.mp3", "phrases": [
+  {"text": "Une étoile, au feutre blanc.", "seg": [0.1, 2.32], "speech_from": 0.21, "at": 3.8, "gain_db": 3, "words": [3.8, 3.99, 4.89, 5.03, 5.35]},
+  {"text": "Puis une autre.", "seg": [2.36, 3.7], "speech_from": 2.69, "at": 6.9, "gain_db": 2, "words": [6.9, 7.09, 7.25]},
+  {"text": "Et toute la vitrine prend un air de fête.", "seg": [3.74, 6.62], "speech_from": 4.06, "at": 8.2, "words": [8.2, 8.45, 8.7, 8.86, 9.26, 9.5, 9.66, 9.82, 9.94]},
+  {"text": "À Luxembourg-Ville, de nombreux commerces ouvrent les dimanches six et treize décembre.", "seg": [6.68, 11.95], "speech_from": 7.18, "at": 11.3, "words": [11.3, 11.44, 12.44, 12.6, 13.0, 13.56, 13.84, 13.96, 14.52, 14.92, 15.08, 15.32]},
+  {"text": "Vous dessinez sur verre ?", "seg": [11.96, 13.37], "speech_from": 12.2, "at": 17.5, "words": [17.5, 17.74, 18.1, 18.26]},
+  {"text": "Vous décorez des vitrines ?", "seg": [13.38, 14.92], "speech_from": 13.59, "at": 19.0, "words": [19.0, 19.25, 19.6, 19.7]},
+  {"text": "Faites découvrir votre travail aux commerçants qui préparent les fêtes.", "seg": [14.93, 18.28], "speech_from": 15.18, "at": 20.6, "words": [20.6, 20.91, 21.3, 21.62, 21.98, 22.14, 22.62, 22.78, 23.1, 23.22]},
+  {"text": "Proposez vos services sur Matijo.", "seg": [18.29, 20.5], "speech_from": 18.47, "at": 24.5, "words": [24.5, 24.99, 25.31, 25.63, 25.87]},
+  {"text": "Matijo point com.", "seg": [20.51, 22.04], "speech_from": 20.7, "at": 27.6, "words": [27.74, 28.26, 28.42]}
+ ]},
+ "subs": [
+  {"text": "Une étoile, au feutre blanc.", "times": [3.8, 3.99, 4.89, 5.03, 5.35], "start": 3.68, "end": 5.75},
+  {"text": "Puis une autre.", "times": [6.9, 7.09, 7.25], "start": 6.78, "end": 7.75},
+  {"text": "Et toute la vitrine prend un air de fête.", "times": [8.2, 8.45, 8.7, 8.86, 9.26, 9.5, 9.66, 9.82, 9.94], "start": 8.08, "end": 10.35},
+  {"text": "Faites découvrir votre travail", "times": [20.6, 20.91, 21.3, 21.62], "start": 20.48, "end": 22.0},
+  {"text": "aux commerçants qui préparent les fêtes.", "times": [21.98, 22.14, 22.62, 22.78, 23.1, 23.22], "start": 21.86, "end": 23.6}
+ ],
+ "draw": [
+  {"id": "star1", "kind": "star", "x": 410, "y": 900, "r": 205, "rot": -7, "t": 3.72, "dur": 1.8, "pen": true, "strokes": 5, "pan": -0.2},
+  {"id": "star2", "kind": "star", "x": 770, "y": 560, "r": 125, "rot": 11, "t": 6.85, "dur": 0.9, "pen": true, "strokes": 5, "pan": 0.3},
+  {"id": "garland", "kind": "garland", "t": 8.25, "dur": 0.75},
+  {"id": "s3", "kind": "star", "x": 185, "y": 650, "r": 58, "rot": -14, "t": 8.4, "dur": 0.45},
+  {"id": "f1", "kind": "flake", "x": 165, "y": 960, "r": 62, "t": 8.5, "dur": 0.5},
+  {"id": "s4", "kind": "star", "x": 885, "y": 880, "r": 64, "rot": 8, "t": 8.55, "dur": 0.45},
+  {"id": "s5", "kind": "star", "x": 655, "y": 1140, "r": 52, "rot": -9, "t": 8.7, "dur": 0.45},
+  {"id": "f2", "kind": "flake", "x": 520, "y": 1290, "r": 66, "t": 8.78, "dur": 0.5},
+  {"id": "s6", "kind": "star", "x": 235, "y": 1235, "r": 46, "rot": 16, "t": 8.88, "dur": 0.45},
+  {"id": "f3", "kind": "flake", "x": 925, "y": 655, "r": 52, "t": 8.96, "dur": 0.5},
+  {"id": "s7", "kind": "star", "x": 930, "y": 1262, "r": 42, "rot": -5, "t": 9.04, "dur": 0.45},
+  {"id": "curl", "kind": "curl", "t": 9.12, "dur": 0.75},
+  {"id": "dots", "kind": "dots", "t": 8.6, "dur": 1.3}
+ ]
+}
