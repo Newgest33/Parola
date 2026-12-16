@@ -1,0 +1,28 @@
+{
+ "_comment": "Voix off posée sur la vidéo d'origine (20 s), sans toucher à l'image. Une phrase par scène : 0-5 s, 5-10 s, 10-15 s, carton final 15-20 s. 'at' = début de la parole dans le film.",
+ "source": "assets/source.mp4",
+ "duration": 20.0,
+ "at": [0.8, 5.3, 10.3, 15.5],
+ "music_gain_db": 10,
+ "fr": {
+  "engine": "ElevenLabs, voix Nico, eleven_v4 (flow eN05WMd3nIUmMcIYNzhD, generation 7FhseEuix9GZKyHFAfYm)",
+  "file": "assets/voice-fr.mp3",
+  "phrases": [
+   {"text": "Un meuble à monter ?", "seg": [0.08, 1.15], "speech_from": 0.16},
+   {"text": "Prenez une photo, notez votre commune, et joignez la notice si vous l'avez.", "seg": [2.10, 6.60], "speech_from": 2.26},
+   {"text": "Sur Matijo, décrivez votre besoin pour trouver un prestataire au Luxembourg.", "seg": [7.10, 11.25], "speech_from": 7.26},
+   {"text": "Rendez-vous sur Matijo point com.", "seg": [11.72, 13.79], "speech_from": 11.88}
+  ]
+ },
+ "en": {
+  "engine": "Kokoro-82M, local (voix bm_george), « Matijo » forcé à la française",
+  "at": [0.8, 5.1, 10.4, 15.5],
+  "local": {"voice": "bm_george", "lang": "en-gb", "speed": 1.04, "phonemes": {"matˈɪdʒəʊ": "matiʒˈəʊ"}},
+  "phrases": [
+   {"text": "Furniture to assemble?"},
+   {"text": "Take a photo, note your town, and attach the instructions if you have them."},
+   {"text": "On Matijo, describe what you need to find a professional in Luxembourg."},
+   {"text": "Head to Matijo dot com."}
+  ]
+ }
+}
