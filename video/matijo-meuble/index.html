@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Matijo — Un meuble à monter ?</title>
+<style>
+@font-face{font-family:"Bricolage";src:url("assets/bricolage-500.ttf");font-weight:500}
+@font-face{font-family:"Bricolage";src:url("assets/bricolage-700.ttf");font-weight:700}
+@font-face{font-family:"Bricolage";src:url("assets/bricolage-800.ttf");font-weight:800}
+:root{--navy:#072863;--deep:#041A45;--blue:#0066FE;--green:#53C287;--cream:#F5F3EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;
+  background:radial-gradient(1200px 900px at 10% 100%,#0B3A8C 0%,var(--navy) 55%,var(--deep) 100%)}
+
+/* footage: the clean upper part of the supplied video */
+#plateWrap{position:absolute;left:0;top:0;width:1080px;height:1102px;overflow:hidden;background:#0a1020}
+#plate{display:block;width:1080px;height:1102px;will-change:transform}
+#topscrim{position:absolute;left:0;top:0;width:1080px;height:380px;background:linear-gradient(to bottom,rgba(3,16,44,.5),rgba(3,16,44,0))}
+#fade{position:absolute;left:0;top:800px;width:1080px;height:310px;
+  background:linear-gradient(to bottom,rgba(7,40,99,0) 0%,rgba(7,40,99,.5) 38%,rgba(7,40,99,.93) 70%,#072863 94%)}
+#deco{position:absolute;left:0;top:1102px;width:1080px;height:818px}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1102px;background:#fff;opacity:0}
+
+#brand{position:absolute;left:64px;top:270px;height:62px}
+#illus{position:absolute;right:64px;top:292px;font-size:23px;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.72)}
+
+/* text panel */
+#bar{position:absolute;left:72px;top:1086px;display:flex;gap:12px}
+#bar i{display:block;width:118px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+#bar i b{display:block;height:100%;width:0;background:var(--green);border-radius:4px}
+.sec{position:absolute;left:72px;top:1128px;width:940px}
+.eyebrow{font-size:30px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.h{font-family:Bricolage,Inter,sans-serif;font-weight:800;font-size:118px;line-height:1.0;letter-spacing:-.022em;margin-top:22px}
+.h span{display:inline-block}
+.sub{font-size:43px;line-height:1.28;font-weight:500;color:rgba(255,255,255,.88);margin-top:26px}
+.sub b{font-weight:700;color:#fff}
+.rows{margin-top:30px;display:flex;flex-direction:column;gap:26px}
+.row{display:flex;align-items:center;gap:26px;font-family:Bricolage,Inter,sans-serif;font-weight:700;font-size:72px;line-height:1;letter-spacing:-.015em}
+.row .ck{flex:none;width:68px;height:68px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
+.row .ck svg{width:38px;height:38px}
+.row.plus{font-family:Inter,sans-serif;font-weight:500;font-size:42px;letter-spacing:0;color:rgba(255,255,255,.88);gap:26px;margin-top:6px}
+.row.plus .pl{flex:none;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;
+  font-family:Bricolage,sans-serif;font-weight:700;font-size:46px;color:#fff;line-height:1;padding-bottom:4px}
+
+/* end card */
+#end{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(900px 900px at 50% 44%,#0F4FC0 0%,#0A3A94 34%,var(--navy) 70%,var(--deep) 100%)}
+#rings{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#pulse{position:absolute;left:540px;top:1128px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:3px solid rgba(255,255,255,.5);opacity:0}
+#elogo{position:absolute;left:210px;top:700px;width:660px}
+#etag{position:absolute;left:0;top:918px;width:1080px;text-align:center;font-family:Bricolage,Inter,sans-serif;font-weight:700;font-size:70px;letter-spacing:-.015em}
+#ebtn{position:absolute;left:0;top:1066px;width:1080px;display:flex;justify-content:center}
+#ebtn div{position:relative;overflow:hidden;background:#fff;color:var(--navy);border-radius:22px;padding:30px 54px 34px;
+  font-family:Bricolage,Inter,sans-serif;font-weight:800;font-size:64px;letter-spacing:-.01em;display:flex;align-items:center;gap:22px;box-shadow:0 24px 60px rgba(2,10,31,.45)}
+#ebtn svg{width:50px;height:50px}
+#shine{position:absolute;top:-20%;left:0;width:120px;height:140%;background:linear-gradient(90deg,rgba(0,102,254,0),rgba(0,102,254,.22),rgba(0,102,254,0));transform:translateX(-200px) skewX(-18deg)}
+#efoot{position:absolute;left:0;top:1292px;width:1080px;text-align:center;font-size:29px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="plateWrap"><img id="plate" alt=""></div>
+  <div id="flash"></div>
+  <div id="topscrim"></div>
+  <div id="fade"></div>
+  <svg id="deco" viewBox="0 0 1080 818" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="2"><circle cx="1010" cy="800" r="170"/><circle cx="1010" cy="800" r="290"/><circle cx="1010" cy="800" r="410"/><circle cx="1010" cy="800" r="530"/><circle cx="1010" cy="800" r="650"/></svg>
+  <img id="brand" src="assets/logo-white.svg" alt="Matijo">
+  <div id="illus">Images d’illustration</div>
+
+  <div id="bar"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <div class="sec" id="s1">
+    <div class="eyebrow">Petits travaux · Luxembourg</div>
+    <div class="h"><span>Un</span> <span>meuble</span><br><span>à</span> <span>monter ?</span></div>
+    <div class="sub">Gagnez du temps sur l’assemblage.</div>
+  </div>
+
+  <div class="sec" id="s2">
+    <div class="eyebrow">Les infos à préparer</div>
+    <div class="rows">
+      <div class="row"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#072863" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></span><span>Une photo du meuble</span></div>
+      <div class="row"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#072863" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></span><span>Votre commune</span></div>
+      <div class="row plus"><span class="pl">+</span><span>La notice, si vous l’avez</span></div>
+    </div>
+  </div>
+
+  <div class="sec" id="s3">
+    <div class="eyebrow">Trouvez un prestataire</div>
+    <div class="h"><span>Décrivez</span><br><span>votre besoin.</span></div>
+    <div class="sub"><b>Matijo</b> vous met en relation<br>avec un prestataire.</div>
+  </div>
+
+  <div id="end">
+    <svg id="rings" viewBox="0 0 1080 1920" fill="none" stroke="rgba(255,255,255,.075)" stroke-width="2"></svg>
+    <div id="pulse"></div>
+    <img id="elogo" src="assets/logo-white.svg" alt="Matijo">
+    <div id="etag">Décrivez votre besoin</div>
+    <div id="ebtn"><div><span>matijo.com</span><svg viewBox="0 0 24 24" fill="none" stroke="#0066FE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg><i id="shine"></i></div></div>
+    <div id="efoot">Petits travaux · Montage de meubles · Luxembourg</div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, start, dur) => clamp((t - start) / dur);
+const out3 = x => 1 - Math.pow(1 - x, 3);
+const in3 = x => x * x * x;
+const back = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+let TL = null, frames = 0;
+
+function build(tl) {
+  TL = tl;
+  frames = Math.round(tl.sections.end[0] * tl.fps);
+  let r = '';
+  for (let i = 1; i <= 9; i++) r += `<circle cx="540" cy="820" r="${150 + i * 105}"/>`;
+  $('rings').innerHTML = r;
+}
+
+// appear: fade + rise. disappear: quick fade + slide left before the section ends.
+function show(el, t, at, dur = 0.34, rise = 34) {
+  const p = out3(prog(t, at, dur));
+  el.style.opacity = p;
+  el.style.transform = `translateY(${(1 - p) * rise}px)`;
+}
+function section(el, t, [a, b], last) {
+  const inside = t >= a - 0.001 && t < b;
+  el.style.display = inside ? 'block' : 'none';
+  if (!inside) return false;
+  const o = last ? 0 : in3(prog(t, b - 0.2, 0.2));
+  el.style.opacity = 1 - o;
+  el.style.transform = `translateX(${-46 * o}px)`;
+  return true;
+}
+
+async function seek(t) {
+  const S = TL.sections, C = TL.cues;
+
+  // footage
+  const film = Math.min(t, S.end[0] - 1 / TL.fps);
+  const n = clamp(Math.floor(film * TL.fps + 1e-6) + 1, 1, frames);
+  const src = `out/plate/${String(n).padStart(4, '0')}.jpg`;
+  const plate = $('plate');
+  if (plate.getAttribute('src') !== src) { plate.src = src; await plate.decode(); }
+  const clip = TL.footage.find(c => film >= c.film[0] - 1e-6 && film < c.film[1]) || TL.footage[TL.footage.length - 1];
+  const cp = prog(film, clip.film[0], clip.film[1] - clip.film[0]);
+  const z = clip.zoom[0] + (clip.zoom[1] - clip.zoom[0]) * (1 - Math.pow(1 - cp, 2));
+  plate.style.transformOrigin = clip.origin;
+  plate.style.transform = `scale(${z.toFixed(5)})`;
+  // a two-frame light flash on each cut gives the edit some snap
+  const sinceCut = film - clip.film[0];
+  $('flash').style.opacity = clip.film[0] > 0 && sinceCut < 0.1 ? 0.2 * (1 - sinceCut / 0.1) : 0;
+
+  // progress bar: one segment per section
+  const bars = document.querySelectorAll('#bar b');
+  [S.hook, S.infos, S.need].forEach((s, i) => { bars[i].style.width = (100 * prog(t, s[0], s[1] - s[0])).toFixed(2) + '%'; });
+  show($('bar'), t, 0.05, 0.3, 0);
+  show($('brand'), t, 0.0, 0.4, -20);
+  $('illus').style.opacity = 0.9 * prog(t, 0.2, 0.4);
+
+  // 1. hook
+  if (section($('s1'), t, S.hook)) {
+    const e = $('s1');
+    show(e.querySelector('.eyebrow'), t, 0.08, 0.3, 20);
+    e.querySelectorAll('.h span').forEach((w, i) => {
+      const p = prog(t, C.hook_words[i] - 0.06, 0.3), q = back(p);
+      w.style.opacity = clamp(p * 3);
+      w.style.transform = `translateY(${(1 - q) * 46}px)`;
+    });
+    show(e.querySelector('.sub'), t, C.hook_sub - 0.08, 0.36, 26);
+  }
+  // 2. what to prepare
+  if (section($('s2'), t, S.infos)) {
+    const e = $('s2'), rows = e.querySelectorAll('.row'), at = [C.check1, C.check2, C.plus];
+    show(e.querySelector('.eyebrow'), t, C.infos_title - 0.06, 0.3, 20);
+    rows.forEach((r, i) => {
+      const p = out3(prog(t, at[i] - 0.08, 0.34));
+      r.style.opacity = p;
+      r.style.transform = `translateX(${(1 - p) * -40}px)`;
+      const badge = r.firstElementChild, k = back(prog(t, at[i] - 0.02, 0.36));
+      badge.style.transform = `scale(${clamp(k, 0, 1.3).toFixed(4)})`;
+    });
+  }
+  // 3. describe your need
+  if (section($('s3'), t, S.need)) {
+    const e = $('s3');
+    show(e.querySelector('.eyebrow'), t, C.need_title - 0.1, 0.3, 20);
+    e.querySelectorAll('.h span').forEach((w, i) => {
+      const p = prog(t, C.need_title - 0.04 + i * 0.42, 0.32), q = back(p);
+      w.style.opacity = clamp(p * 3);
+      w.style.transform = `translateY(${(1 - q) * 46}px)`;
+    });
+    show(e.querySelector('.sub'), t, C.need_sub - 0.08, 0.36, 26);
+  }
+
+  // end card: navy rises over the picture, logo, line, then the button on the final chord
+  const end = $('end'), w = out3(prog(t, S.end[0] - 0.06, 0.42));
+  end.style.display = w > 0 ? 'block' : 'none';
+  if (w > 0) {
+    end.style.clipPath = `inset(${((1 - w) * 100).toFixed(3)}% 0 0 0)`;
+    const te = t - S.end[0];
+    $('rings').style.transform = `scale(${(1 + 0.012 * te).toFixed(5)})`;
+    $('rings').style.transformOrigin = '540px 820px';
+    const lp = out3(prog(t, C.logo, 0.5));
+    $('elogo').style.opacity = lp;
+    $('elogo').style.transform = `scale(${(0.86 + 0.14 * lp).toFixed(4)})`;
+    show($('etag'), t, C.tagline, 0.4, 30);
+    const bp = prog(t, C.chord - 0.03, 0.42), bs = back(bp);
+    $('ebtn').style.opacity = clamp(bp * 4);
+    $('ebtn').style.transform = `scale(${(0.7 + 0.3 * bs).toFixed(4)})`;
+    const pu = prog(t, C.chord, 0.9);
+    $('pulse').style.opacity = pu > 0 && pu < 1 ? 0.55 * (1 - pu) : 0;
+    $('pulse').style.transform = `scale(${(1 + 95 * out3(pu)).toFixed(3)})`;
+    const sh = prog(t, C.chord + 0.75, 0.7);
+    $('shine').style.transform = `translateX(${(-200 + 900 * sh).toFixed(1)}px) skewX(-18deg)`;
+    show($('efoot'), t, C.foot, 0.45, 18);
+  }
+}
+
+window.seek = seek; window.build = build;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => 0)))).then(() => true);
+// browser preview: serve the folder over http and open index.html?t=5.2
+const q = new URLSearchParams(location.search).get('t');
+if (q !== null) fetch('timeline.json').then(r => r.json()).then(tl => window.ready.then(() => { build(tl); seek(+q); }));
+</script>
+</body>
+</html>
