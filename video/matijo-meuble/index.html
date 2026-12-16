@@ -36,7 +36,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
 .sub{font-size:43px;line-height:1.28;font-weight:500;color:rgba(255,255,255,.88);margin-top:26px}
 .sub b{font-weight:700;color:#fff}
 .rows{margin-top:30px;display:flex;flex-direction:column;gap:26px}
-.row{display:flex;align-items:center;gap:26px;font-family:Bricolage,Inter,sans-serif;font-weight:700;font-size:72px;line-height:1;letter-spacing:-.015em}
+.row{display:flex;align-items:center;gap:26px;white-space:nowrap;font-family:Bricolage,Inter,sans-serif;font-weight:700;font-size:72px;line-height:1;letter-spacing:-.015em}
 .row .ck{flex:none;width:68px;height:68px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
 .row .ck svg{width:38px;height:38px}
 .row.plus{font-family:Inter,sans-serif;font-weight:500;font-size:42px;letter-spacing:0;color:rgba(255,255,255,.88);gap:26px;margin-top:6px}
@@ -116,6 +116,27 @@ function build(tl) {
   let r = '';
   for (let i = 1; i <= 9; i++) r += `<circle cx="540" cy="820" r="${150 + i * 105}"/>`;
   $('rings').innerHTML = r;
+  // other languages: timeline "text" replaces the French copy written in the page
+  const T = tl.text;
+  if (T) {
+    const lines = h => h.map(l => l.map(w => `<span>${w}</span>`).join(' ')).join('<br>');
+    $('illus').textContent = T.illus;
+    for (const k of ['s1', 's3']) {
+      const e = $(k); e.querySelector('.eyebrow').textContent = T[k].eyebrow;
+      e.querySelector('.h').innerHTML = lines(T[k].h); e.querySelector('.sub').innerHTML = T[k].sub;
+    }
+    const rows = $('s2').querySelectorAll('.row');
+    $('s2').querySelector('.eyebrow').textContent = T.s2.eyebrow;
+    rows[0].lastElementChild.textContent = T.s2.rows[0]; rows[1].lastElementChild.textContent = T.s2.rows[1];
+    rows[2].lastElementChild.textContent = T.s2.plus;
+    $('etag').textContent = T.end.tag; $('efoot').textContent = T.end.foot;
+  }
+  // keep the list on one line each: shrink both main rows together if one is too wide
+  const main = [...$('s2').querySelectorAll('.row:not(.plus)')];
+  $('s2').style.display = 'block';
+  let size = 72;
+  while (size > 48 && main.some(r => r.lastElementChild.getBoundingClientRect().right > 1016)) { size -= 2; main.forEach(r => r.style.fontSize = size + 'px'); }
+  $('s2').style.display = '';
 }
 
 // appear: fade + rise. disappear: quick fade + slide left before the section ends.
@@ -185,7 +206,7 @@ async function seek(t) {
   // 3. describe your need
   if (section($('s3'), t, S.need)) {
     const e = $('s3');
-    show(e.querySelector('.eyebrow'), t, C.need_title - 0.1, 0.3, 20);
+    show(e.querySelector('.eyebrow'), t, (C.need_eyebrow ?? C.need_title) - 0.1, 0.3, 20);
     e.querySelectorAll('.h span').forEach((w, i) => {
       const p = prog(t, C.need_title - 0.04 + i * 0.42, 0.32), q = back(p);
       w.style.opacity = clamp(p * 3);

@@ -1,0 +1,39 @@
+{
+ "_comment": "English version (texts and voice). Pub Matijo « Un meuble à monter ? », version retravaillée, vertical 1080×1920, 18 s. Le montage suit la musique (112 BPM, un temps = 0,53575 s) : chaque coupe tombe sur un temps, le bouton apparaît sur l'accord final. Les images viennent de assets/source.mp4 (vidéo fournie), dont on ne garde que la partie haute, sans les anciens textes.",
+ "tag": "-en",
+ "duration": 18.0,
+ "fps": 30,
+ "size": [1080, 1920],
+ "beat": 0.53575,
+ "source": {"file": "assets/source.mp4", "crop": [720, 735, 0, 0], "box": [1080, 1102]},
+ "footage": [
+  {"id": "A",  "src": [0.42, 3.10],  "film": [0.0, 2.679],     "zoom": [1.08, 1.03], "origin": "50% 45%"},
+  {"id": "B",  "src": [3.12, 4.19],  "film": [2.679, 3.750],   "zoom": [1.10, 1.05], "origin": "60% 70%"},
+  {"id": "B2", "src": [4.19, 5.262], "film": [3.750, 4.822],   "zoom": [1.34, 1.27], "origin": "64% 82%"},
+  {"id": "D",  "src": [6.02, 8.163], "film": [4.822, 6.965],   "zoom": [1.08, 1.03], "origin": "70% 60%"},
+  {"id": "E",  "src": [8.32, 9.48],  "film": [6.965, 8.572],   "zoom": [1.03, 1.09], "origin": "62% 50%"},
+  {"id": "F",  "src": [9.56, 14.38], "film": [8.572, 13.394],  "zoom": [1.10, 1.03], "origin": "45% 40%"}
+ ],
+ "sections": {"hook": [0.0, 3.750], "infos": [3.750, 8.572], "need": [8.572, 13.394], "end": [13.394, 18.0]},
+ "cues": {
+  "hook_words": [0.30, 1.06, 1.16], "hook_sub": 2.15,
+  "infos_title": 3.80, "check1": 3.95, "check2": 4.90, "plus": 6.10,
+  "need_eyebrow": 8.76, "need_title": 8.98, "need_sub": 11.0,
+  "logo": 13.50, "tagline": 13.92, "chord": 14.465, "foot": 15.05
+ },
+ "voice": {"file": "assets/voice-en.wav", "local": {"voice": "bm_george", "lang": "en-gb", "speed": 1.1, "phonemes": {"matˈɪdʒəʊ": "matiʒˈəʊ"}}, "phrases": [
+  {"text": "Furniture to assemble?", "seg": [0.1, 1.82], "speech_from": 0.12, "at": 0.30},
+  {"text": "Take a photo, note your town, and attach the instructions if you have them.", "seg": [2.22, 6.76], "speech_from": 2.24, "at": 3.85},
+  {"text": "On Matijo, describe what you need to find a professional in Luxembourg.", "seg": [7.16, 11.47], "speech_from": 7.18, "at": 8.80},
+  {"text": "Head to Matijo dot com.", "seg": [11.87, 13.96], "speech_from": 11.89, "at": 15.0}
+ ]},
+ "text": {
+  "illus": "For illustration only",
+  "s1": {"eyebrow": "Small jobs · Luxembourg", "h": [["Furniture"], ["to", "assemble?"]], "sub": "Save time on assembly."},
+  "s2": {"eyebrow": "What to prepare", "rows": ["A photo of the furniture", "Your town"], "plus": "The instructions, if you have them"},
+  "s3": {"eyebrow": "Find a professional", "h": [["Describe"], ["what you need."]], "sub": "<b>Matijo</b> puts you in touch<br>with a professional."},
+  "end": {"tag": "Describe what you need", "foot": "Small jobs · Furniture assembly · Luxembourg"}
+ },
+ "music": {"file": "assets/music-raw.mp3", "first_offset": 4.810, "first_gain_db": 4.5, "splice_at": 3.750, "second_offset": 19.811},
+ "sfx": {"whoosh": [3.750, 8.572, 13.394], "tick": [3.95, 4.90, 6.10]}
+}

@@ -3,12 +3,12 @@
 Music: two stretches of assets/music-raw.mp3 joined on a bar line (see "music" in timeline.json), so that the
 track's lift lands on the second section and its final chord on the button. Brought to -15.4 LUFS-ish level by RMS.
 Effects: a soft whoosh on each section change, a small tick on each list item.
-    python3 audio.py   -> out/music.wav, out/sfx.wav
+    python3 audio.py   -> out/music.wav, out/sfx.wav      (TL=timeline-en.json python3 audio.py -> out/sfx-en.wav)
 """
 import json, os, subprocess
 import numpy as np, soundfile as sf
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
-TL = json.load(open('timeline.json')); DUR = TL['duration']; SR = 48000
+TL = json.load(open(os.environ.get('TL', 'timeline.json'))); TAG = TL.get('tag', ''); DUR = TL['duration']; SR = 48000
 os.makedirs('out', exist_ok=True)
 subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', TL['music']['file'], '-ar', str(SR), '-ac', '2', 'out/music-src.wav'], check=True)
 src, _ = sf.read('out/music-src.wav')
@@ -43,5 +43,5 @@ def tick():
     return (np.sin(2 * np.pi * 1320 * t) * 0.6 + np.sin(2 * np.pi * 1980 * t) * 0.3) * np.exp(-t * 38)
 for w in TL['sfx']['whoosh']: place(whoosh(), w - 0.30, 0.16)
 for i, k2 in enumerate(TL['sfx']['tick']): place(tick(), k2, 0.11, pan=-0.2)
-sf.write('out/sfx.wav', np.clip(fx, -0.98, 0.98), SR)
-print('out/music.wav, out/sfx.wav written')
+sf.write(f'out/sfx{TAG}.wav', np.clip(fx, -0.98, 0.98), SR)
+print(f'out/music.wav, out/sfx{TAG}.wav written')
