@@ -1,0 +1,16 @@
+{
+ "_comment": "Voix off posée sur la vidéo d'origine (18 s), sans toucher à l'image. Scènes : 0-5,67 s « Du monde pour les fêtes ? », 5,67-11,97 s « Besoin d'un coup de main ? », carton final 11,97-18 s. 'at' = début de la parole dans le film.",
+ "source": "assets/source.mp4",
+ "output": "matijo-fetes-voix-fr.mp4",
+ "duration": 18.0,
+ "music_gain_db": 10,
+ "engine": "ElevenLabs, voix Nico, eleven_v4 (flow CBVUtcHZoEH2hvCNlRVJ, generation GQpbi0fRLzqbjodfPpql)",
+ "file": "assets/voice-fr.mp3",
+ "phrases": [
+  {"text": "Vous recevez du monde pour les fêtes ?", "seg": [0.12, 1.78], "speech_from": 0.20, "at": 0.8},
+  {"text": "Besoin d'un coup de main pour le ménage ?", "seg": [2.12, 3.78], "speech_from": 2.20, "at": 6.0},
+  {"text": "Décrivez ce qu'il faut nettoyer.", "seg": [4.01, 5.56], "speech_from": 4.09, "at": 8.2},
+  {"text": "Trouvez un prestataire au Luxembourg.", "seg": [5.85, 7.56], "speech_from": 5.93, "at": 12.4},
+  {"text": "Rendez-vous sur Matijo point com.", "seg": [7.86, 9.95], "speech_from": 7.94, "at": 14.7}
+ ]
+}
