@@ -1,0 +1,18 @@
+{
+ "_comment": "Voix off posée sur la vidéo d'origine (19,2 s), sans toucher à l'image. Scènes : 0-4 s « Un robinet qui goutte ? », 4-8,4 s « Décris le problème. », 8,4-13,2 s « Trouve un prestataire. », carton final 13,2-19,2 s. 'at' = début de la parole dans le film.",
+ "source": "assets/source.mp4",
+ "output": "matijo-robinet-voix-fr.mp4",
+ "duration": 19.2,
+ "music_gain_db": 4,
+ "engine": "ElevenLabs, voix Nico, eleven_v4 (flow 6DJ1mx79dmPMARJrBn0S, generation UMQ3osXYXMz9JRbVSDPk)",
+ "file": "assets/voice-fr.mp3",
+ "phrases": [
+  {"text": "Un robinet qui goutte ?", "seg": [0.04, 1.16], "speech_from": 0.14, "at": 0.4},
+  {"text": "Ce petit bruit qu'on finit par remarquer.", "seg": [1.33, 3.55], "speech_from": 1.40, "at": 1.75},
+  {"text": "Décris le problème, et ajoute ta commune.", "seg": [4.00, 6.50], "speech_from": 4.075, "at": 4.5},
+  {"text": "Trouve un prestataire :", "seg": [6.90, 8.08], "speech_from": 6.97, "at": 8.8},
+  {"text": "Matijo te met en relation.", "seg": [8.21, 9.83], "speech_from": 8.28, "at": 10.2},
+  {"text": "Un plombier au Luxembourg ?", "seg": [10.26, 11.50], "speech_from": 10.33, "at": 13.7},
+  {"text": "Décris ton besoin sur Matijo point com.", "seg": [11.70, 14.02], "speech_from": 11.77, "at": 15.2}
+ ]
+}
