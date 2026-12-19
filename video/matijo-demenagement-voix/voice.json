@@ -1,0 +1,18 @@
+{
+ "_comment": "Voix off posée sur la vidéo d'origine (20 s), sans toucher à l'image. Scènes : 0-5 s « Les cartons, c'est fait. », 5-11 s « Vous avez un déménagement prévu ? », 11-15 s « Deux adresses. Une date. », carton final 15-20 s. 'at' = début de la parole dans le film.",
+ "source": "assets/source.mp4",
+ "output": "matijo-demenagement-voix-fr.mp4",
+ "duration": 20.0,
+ "music_gain_db": -3.5,
+ "engine": "ElevenLabs, voix Nico, eleven_v4 (flow EGoDyaxdb4baJ6xjUgYr, generation 6yWc94CzQdlTDjtXDu9S)",
+ "file": "assets/voice-fr.mp3",
+ "phrases": [
+  {"text": "Les cartons, c'est fait.", "seg": [0.04, 1.36], "speech_from": 0.14, "at": 0.6},
+  {"text": "Et pour les transporter ?", "seg": [1.56, 2.83], "speech_from": 1.63, "at": 2.3},
+  {"text": "Vous avez un déménagement prévu ?", "seg": [3.25, 4.86], "speech_from": 3.32, "at": 5.4},
+  {"text": "Trouvez de l'aide au Luxembourg, avec Matijo.", "seg": [5.14, 7.96], "speech_from": 5.21, "at": 7.3},
+  {"text": "Deux adresses, une date :", "seg": [8.37, 10.10], "speech_from": 8.44, "at": 11.3},
+  {"text": "décrivez votre déménagement.", "seg": [10.20, 11.78], "speech_from": 10.27, "at": 13.2},
+  {"text": "Demandez un devis sur Matijo point com.", "seg": [12.04, 14.38], "speech_from": 12.11, "at": 15.7}
+ ]
+}
