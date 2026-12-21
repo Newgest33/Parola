@@ -1,0 +1,16 @@
+{
+ "_comment": "Voix off posée sur la vidéo d'origine (18 s), sans toucher à l'image. Scènes : 0-6,52 s « Les paquets cadeaux, c'est votre spécialité ? », 6,52-13,04 s « Un pli précis. Un nœud soigné. », carton final 13,04-18 s. 'at' = début de la parole dans le film.",
+ "source": "assets/source.mp4",
+ "output": "matijo-emballage-voix-fr.mp4",
+ "duration": 18.0,
+ "music_gain_db": 3,
+ "engine": "ElevenLabs, voix Nico, eleven_v4 (flow CwBrqV90XfrhCtPEJ2kT, generation u2ivlk8ZCJJXToPdzhiL)",
+ "file": "assets/voice-fr.mp3",
+ "phrases": [
+  {"text": "Les paquets cadeaux, c'est votre spécialité ?", "seg": [0.06, 2.22], "speech_from": 0.14, "at": 1.2},
+  {"text": "Un pli précis.", "seg": [2.63, 4.00], "speech_from": 2.70, "at": 7.0},
+  {"text": "Un nœud soigné.", "seg": [4.20, 5.33], "speech_from": 4.27, "at": 8.6},
+  {"text": "Ça se remarque.", "seg": [5.52, 6.45], "speech_from": 5.59, "at": 10.1},
+  {"text": "Proposez vos services d'emballage cadeau, sur Matijo point com.", "seg": [6.90, 10.30], "speech_from": 6.97, "at": 13.5}
+ ]
+}
