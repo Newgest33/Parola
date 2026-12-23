@@ -1,0 +1,31 @@
+{
+ "_comment": "Voix off et nouvelle musique posées sur la vidéo d'origine (18 s), sans toucher à l'image. Scènes : 0-4 s « Les fêtes approchent. », 4-9 s « Montage. Réparation. », 9-14 s « Profitez enfin de vos proches. », carton final 14-18 s. 'at' = début de la parole dans le film. La bande-son d'origine (musique très faible qui s'éteint avant la fin) est remplacée.",
+ "source": "assets/source.mov",
+ "output": "matijo-petits-travaux-fr.mp4",
+ "duration": 18.0,
+ "engine": "ElevenLabs, voix Nico, eleven_v4 (flow M99ed79EhmSOWixxWDXs, generation FFkQHE5neaQFogG6gqKA)",
+ "file": "assets/voice-fr.mp3",
+ "music": {
+  "_comment": "ElevenLabs Music v2.5, instrumental, 40 s, 112 BPM (generation jIOBiQyjOyprhM00mfOj, le morceau de la pub « meuble »). 'speed' : lecture accélérée de 7,14 % (112 -> 120 BPM, une mesure = 2 s) pour que l'entrée du rythme tombe sur la coupe de 4 s et l'accord final sur le logo à 14 s. Les temps ci-dessous sont ceux du morceau d'origine : 'intro_end' = premier temps fort du rythme, placé à 'splice_at' dans le film ; 'groove_from' = mesure où l'on reprend juste après (cinq mesures avant l'accord final). 'tail_lift' = [début, dB par seconde, maximum] : l'accord final est soutenu pendant qu'il s'éteint, pour que la musique reste présente sous la dernière phrase.",
+  "file": "assets/music.mp3",
+  "speed": 1.0714286,
+  "splice_at": 4.0,
+  "intro_end": 8.56,
+  "groove_from": 23.561,
+  "intro_gain_db": 2.5,
+  "gain_db": -5,
+  "duck_threshold": 0.05,
+  "duck_ratio": 2,
+  "fade_out": [17.3, 0.7],
+  "tail_lift": [14.3, 5.0, 15.0]
+ },
+ "phrases": [
+  {"text": "Les fêtes approchent.", "seg": [0.05, 1.12], "speech_from": 0.13, "at": 0.5},
+  {"text": "Et les petits travaux s'accumulent ?", "seg": [1.3, 3.15], "speech_from": 1.39, "at": 1.9},
+  {"text": "Montage, réparation :", "seg": [3.4, 5.35], "speech_from": 3.48, "at": 4.4},
+  {"text": "décrivez le service dont vous avez besoin.", "seg": [5.5, 7.65], "speech_from": 5.59, "at": 6.5},
+  {"text": "Trouvez de l'aide près de chez vous,", "seg": [7.88, 9.48], "speech_from": 7.97, "at": 9.4},
+  {"text": "et profitez enfin de vos proches.", "seg": [9.58, 11.92], "speech_from": 9.66, "at": 11.1},
+  {"text": "Demandez un devis sur Matijo point com.", "seg": [12.08, 14.46], "speech_from": 12.17, "at": 14.5}
+ ]
+}
