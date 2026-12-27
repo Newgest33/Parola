@@ -1,0 +1,21 @@
+{
+ "_comment": "Voix off et musique posées sur la vidéo d'origine (18 s, sans piste son), sans toucher à l'image. Scènes : 0-4 s « La fête est finie. Le ménage, aussi ? », 4-9 s « Sols. Surfaces. Un nouveau départ. », 9-14 s « Vous cherchez un coup de main ? », carton final 14-18 s. 'at' = début de la parole dans le film. Les phrases viennent de prises déjà enregistrées (voix Nico, ElevenLabs eleven_v4) : 'seg' = extrait de la prise, 'speech_from' = début de la parole dans la prise.",
+ "source": "assets/source.mp4",
+ "output": "matijo-apres-fetes-fr.mp4",
+ "duration": 18.0,
+ "music": {
+  "_comment": "ElevenLabs Music v2.5, instrumental, 30 s, 110 BPM, ré majeur (generation TllqqpTeyoBkx3i7RuKL, le morceau de la première pub Matijo). Temps du morceau d'origine : 'entry' = entrée du rythme, placée à 'entry_at' dans le film ; à 'splice_at' (une mesure juste, quatre mesures après l'entrée) on saute à 'resume_from' (les deux dernières mesures), pour que l'accord final tombe à 16,78 s, juste après la voix. 'speed' : 110 -> 108 BPM (1,8 % plus lent), pour que les coupes de 9 s et 14 s tombent sur un temps. 'intro_gain_db' : l'introduction, plus douce que le reste, est un peu remontée jusqu'à l'entrée du rythme.",
+  "file": "assets/music.mp3",
+  "speed": 0.9818182,
+  "entry": 9.000, "entry_at": 4.0,
+  "splice_at": 12.8889, "resume_from": 22.0909,
+  "intro_gain_db": 2, "gain_db": -5, "duck_threshold": 0.05, "duck_ratio": 2,
+  "fade_out": [17.55, 0.45]
+ },
+ "phrases": [
+  {"text": "Besoin d'un coup de main pour le ménage ?", "file": "assets/voice-fetes.mp3", "seg": [2.12, 3.78], "speech_from": 2.20, "at": 1.5},
+  {"text": "Décrivez ce qu'il faut nettoyer.", "file": "assets/voice-fetes.mp3", "seg": [4.01, 5.56], "speech_from": 4.09, "at": 5.6},
+  {"text": "Trouvez de l'aide au Luxembourg, avec Matijo.", "file": "assets/voice-demenagement.mp3", "seg": [5.14, 7.96], "speech_from": 5.21, "at": 10.2},
+  {"text": "Rendez-vous sur Matijo point com.", "file": "assets/voice-fetes.mp3", "seg": [7.86, 9.95], "speech_from": 7.94, "at": 14.5}
+ ]
+}
