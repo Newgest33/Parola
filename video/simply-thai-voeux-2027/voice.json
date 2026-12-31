@@ -1,0 +1,31 @@
+{
+ "_comment": "Voix off et musique posées sur la vidéo d'origine (20,04 s, sans piste son), sans toucher à l'image. Fondus de l'image : 4,7 s, 9,85 s, 14,4 s (carton final entièrement visible à 14,9 s). 'at' = début de la parole dans le film ; 'say' = orthographe donnée au synthétiseur quand elle diffère du texte ; 'seg' et 'speech_from' sont remplis par voice.py.",
+ "source": "assets/source.mov",
+ "output": "simply-thai-voeux-2027-fr.mp4",
+ "duration": 20.04,
+ "voice": {
+  "engine": "Kokoro-82M (local, kokoro-onnx)",
+  "voice": "ff_siwis",
+  "lang": "fr-fr",
+  "speed": 0.85,
+  "file": "assets/voice-fr.wav"
+ },
+ "music": {
+  "_comment": "Musique originale écrite et synthétisée par music.py (ré majeur, cordes pincées, nappe, bol chantant). 'bar' = durée d'une mesure : les mesures commencent à 0 / 4,85 / 9,70 / 14,55 s, c'est-à-dire sur les trois fondus de l'image.",
+  "file": "out/music.wav",
+  "bar": 4.85,
+  "gain_db": -4,
+  "duck_threshold": 0.05,
+  "duck_ratio": 2,
+  "fade_out": [
+   18.9,
+   1.1
+  ]
+ },
+ "phrases": [
+  {"text": "Une nouvelle année, pour prendre soin de soi.", "at": 1.0, "seg": [0.1, 2.59], "speech_from": 0.12, "speech": 2.41},
+  {"text": "Des instants de paix, et des moments à partager.", "at": 5.6, "seg": [2.99, 5.81], "speech_from": 3.01, "speech": 2.74},
+  {"text": "Merci pour votre confiance, tout au long de l'année.", "at": 10.6, "seg": [6.21, 9.11], "speech_from": 6.23, "speech": 2.82},
+  {"text": "Simply Thai Massage vous souhaite une belle année : paix, bonheur et sérénité.", "say": "Simmpli Taille Massage vous souhaite une belle année : paix, bonheur et sérénité.", "at": 15.0, "seg": [9.51, 13.97], "speech_from": 9.53, "speech": 4.38}
+ ]
+}
