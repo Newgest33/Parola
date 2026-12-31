@@ -1,0 +1,35 @@
+{
+ "_comment": "Voix off et musique posées sur la vidéo d'origine (18,4 s, sans piste son), sans toucher à l'image. Scènes : 0-4,6 s « De nouvelles idées. », 4,6-9,2 s « De beaux projets à réaliser. », 9,2-13,8 s « Et de vrais moments de joie. », carton final 13,8-18,4 s « Bonne année 2027 ». 'at' = début de la parole dans le film ; 'seg' et 'speech_from' sont remplis par voice.py.",
+ "source": "assets/source.mp4",
+ "output": "matijo-voeux-2027-fr.mp4",
+ "duration": 18.4,
+ "voice": {
+  "engine": "Kokoro-82M (local, kokoro-onnx)",
+  "voice": "ff_siwis",
+  "lang": "fr-fr",
+  "speed": 0.9,
+  "file": "assets/voice-fr.wav"
+ },
+ "music": {
+  "_comment": "ElevenLabs Music v2.5, instrumental funk-pop, 30 s, 104 BPM (generation 1XEID0rO4GhUsQy06xsw, le morceau de la pub « On règle le problème »). 'speed' : 104 -> 104,35 BPM (0,3 %), pour qu'une mesure dure 2,3 s et que chaque scène (4,6 s) fasse exactement deux mesures. Temps du morceau d'origine : 'entry' = entrée de la batterie, placée à 'entry_at' dans le film ; à 'splice_at' (barre de mesure) on saute à 'resume_from' (les deux derniers temps avant l'accord final), qui tombe ainsi à 17,25 s. 'intro_gain_db' : l'introduction, très discrète, est remontée jusqu'à l'entrée de la batterie.",
+  "file": "assets/music.mp3",
+  "speed": 1.0033445,
+  "entry": 6.915,
+  "entry_at": 4.6,
+  "splice_at": 16.1,
+  "resume_from": 26.53,
+  "intro_gain_db": 12,
+  "gain_db": -5,
+  "duck_threshold": 0.05,
+  "duck_ratio": 2
+ },
+ "phrases": [
+  {"text": "De nouvelles idées.", "at": 0.4, "seg": [0.1, 1.17], "speech_from": 0.12, "speech": 0.99},
+  {"text": "De petits gestes, de grands projets.", "at": 2.1, "seg": [1.57, 3.53], "speech_from": 1.59, "speech": 1.88},
+  {"text": "De beaux projets à réaliser.", "at": 5.1, "seg": [3.93, 5.49], "speech_from": 3.95, "speech": 1.48},
+  {"text": "Ensemble, allons de l'avant.", "at": 7.1, "seg": [5.89, 7.37], "speech_from": 5.91, "speech": 1.4},
+  {"text": "Et de vrais moments de joie.", "at": 9.7, "seg": [7.77, 9.16], "speech_from": 7.79, "speech": 1.31},
+  {"text": "Voilà ce que Matijo vous souhaite.", "at": 11.6, "seg": [9.56, 11.5], "speech_from": 9.58, "speech": 1.86},
+  {"text": "Bonne année, et merci pour votre confiance.", "at": 14.3, "seg": [11.9, 14.24], "speech_from": 11.92, "speech": 2.26}
+ ]
+}
